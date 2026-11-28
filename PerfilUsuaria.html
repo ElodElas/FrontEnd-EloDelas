@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu perfil | Elo d'Elas</title>
+    <link rel="shortcut icon" href="./img/LogoElod'Elas1.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/DashboardBase.css">
+    <link rel="stylesheet" href="css/PerfilUsuaria.css">
+    <link rel="stylesheet" href="css/PerfilUsuariaModal.css">
+    <link rel="stylesheet" href="css/GlobalScrollbars.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<main class="dashboardPerfil">
+    <aside class="barraLateral">
+        <a class="marca" href="index.html" aria-label="Elo d'Elas - início"><img src="img/LogoNegativa.png" alt="Elo d'Elas"></a>
+        <nav class="navegacao" aria-label="Navegação principal">
+            <a href="index.html" class="itemNavegacao"><i class="fa-solid fa-house"></i><span>Início</span></a>
+            <a href="DashboardAjuda.html" class="itemNavegacao"><i class="fa-regular fa-clipboard"></i><span>Ajuda Rápida</span></a>
+            <a href="DashboardOportunidade.html" class="itemNavegacao"><i class="fa-solid fa-medal"></i><span>Oportunidades de Crescimento</span></a>
+            <a href="DashboardComunidade.html" class="itemNavegacao"><i class="fa-solid fa-people-group"></i><span>Comunidade</span></a>
+            <a href="DashboardProtecao.html" class="itemNavegacao"><i class="fa-solid fa-circle-exclamation"></i><span>Proteção</span></a>
+        </nav>
+        <section class="recado" aria-label="Mensagem da comunidade"><h2>Juntas somos mais fortes.</h2><p>A força feminina é mostrada com mulheres conectadas.</p></section>
+        <a href="PerfilUsuaria.html" class="usuario usuarioAtivo" aria-current="page"><span class="avatar" aria-hidden="true">C</span><span class="dadosUsuario"><strong>Ana Beatriz</strong><small>Psicóloga</small></span></a>
+    </aside>
+
+    <section class="conteudoPerfil" aria-label="Perfil da usuária">
+        <img class="ramoPerfil ramoPerfilTopo" src="img/Ramo%20Topo.png" alt="" aria-hidden="true">
+        <img class="ramoPerfil ramoPerfilBase" src="img/Ramo%20baixo.png" alt="" aria-hidden="true">
+        <header class="cabecalhoPerfil">
+            <div><h1>Olá, Ana Beatriz! <span>♡</span></h1><p>Que bom ter você por aqui!</p></div>
+            <div class="acoesPerfil"><button class="botaoPerfil" type="button" data-open-posts><i class="fa-regular fa-heart"></i> Minhas Publicações</button><button class="botaoPerfil" type="button" data-edit-profile><i class="fa-regular fa-pen-to-square"></i> Editar meu perfil</button></div>
+        </header>
+
+        <form class="formularioPerfil" id="formPerfil">
+            <div class="colunaPrincipal">
+                <div class="linhaIdentificacao">
+                    <div class="cartaoFoto"><div class="fotoPerfil" id="fotoPerfil">C</div><label class="botaoFoto" for="inputFoto">Adicionar Foto</label><input id="inputFoto" type="file" accept="image/*" hidden></div>
+                    <div class="camposIdentificacao">
+                        <label class="campoPerfil"><i class="fa-regular fa-user"></i><input aria-label="Nome completo" value="Ana Beatriz Costa" readonly></label>
+                        <label class="campoPerfil"><i class="fa-regular fa-envelope"></i><input type="email" aria-label="E-mail" value="Aninhaa123@gmail.com" readonly></label>
+                        <label class="campoPerfil"><i class="fa-solid fa-phone"></i><input type="tel" aria-label="Telefone" value="(11) 9 1234-5678" readonly></label>
+                    </div>
+                </div>
+                <label class="campoPerfil seletorPerfil"><i class="fa-solid fa-location-dot"></i><select aria-label="Cidade"><option selected>Diadema - SP</option><option>São Paulo - SP</option><option>São Bernardo do Campo - SP</option></select><i class="fa-solid fa-chevron-down setaCampo"></i></label>
+                <label class="campoPerfil seletorPerfil"><i class="fa-solid fa-address-card"></i><select aria-label="Profissão"><option selected>Psicóloga</option><option>Educadora</option><option>Empreendedora</option><option>Outra profissão</option></select><i class="fa-solid fa-chevron-down setaCampo"></i></label>
+                <label class="opcaoPrivacidade"><input type="checkbox"><span>Não quero que vejam minha profissão na comunidade</span></label>
+                <section class="contatoConfianca"><h2>Adicione seu contato de confiança!</h2><div class="camposContato"><label class="campoPerfil"><i class="fa-regular fa-user"></i><input placeholder="Nome" aria-label="Nome do contato"></label><label class="campoPerfil"><i class="fa-solid fa-phone"></i><input type="tel" placeholder="Telefone" aria-label="Telefone do contato"></label><label class="campoPerfil"><i class="fa-regular fa-envelope"></i><input type="email" placeholder="E-mail" aria-label="E-mail do contato"></label><button class="botaoPerfil botaoAdicionar" type="button" data-add-contact><i class="fa-regular fa-pen-to-square"></i> Adicionar contato</button></div><p class="mensagemPerfil" aria-live="polite"></p></section>
+            </div>
+            <aside class="documentosPerfil" aria-label="Diploma e currículo">
+                <article class="cartaoDocumento" data-document-card="diploma"><input class="arquivoDocumento" id="arquivoDiploma" type="file" accept=".pdf,image/*" hidden><label class="estadoVazioDocumento" for="arquivoDiploma"><i class="fa-solid fa-cloud-arrow-up"></i><strong>Adicionar diploma</strong><small>PDF ou imagem</small></label><div class="documentoPreview" hidden></div><a class="linkDocumento" hidden target="_blank" rel="noopener">Ver Diploma</a></article>
+                <article class="cartaoDocumento" data-document-card="curriculo"><input class="arquivoDocumento" id="arquivoCurriculo" type="file" accept=".pdf,.doc,.docx,image/*" hidden><label class="estadoVazioDocumento" for="arquivoCurriculo"><i class="fa-solid fa-cloud-arrow-up"></i><strong>Adicionar currículo</strong><small>PDF, Word ou imagem</small></label><div class="documentoPreview" hidden></div><a class="linkDocumento" hidden target="_blank" rel="noopener">Ver Currículo</a></article>
+            </aside>
+        </form>
+    </section>
+</main>
+<div id="perfilModalRoot"></div>
+<script src="js/PerfilUsuaria.js" defer></script>
+</body>
+</html>
