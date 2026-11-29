@@ -873,7 +873,7 @@ footer {
 
         & .tree-woman-community {
             left: 39%;
-            top: 18%;
+            top: 19%;
             width: 9%;
         }
 
@@ -885,7 +885,7 @@ footer {
 
         & .tree-woman-wellbeing {
             left: 52%;
-            top: 58%;
+            top: 61%;
             width: 11%;
         }
 
@@ -988,5 +988,94 @@ footer {
                 align-items: center;
             }
         }
+    }
+}
+
+/* Ajustes responsivos isolados da hero e do título da área colaborativa. */
+@media (max-width: 900px) {
+    main .hero-section {
+        & h1 {
+            width: min(34rem, calc(100% - 48px));
+            font-size: clamp(38px, 6vw, 48px);
+            line-height: 1.12;
+        }
+
+        & .btns-hero {
+            width: min(30rem, calc(100% - 48px));
+            gap: 24px;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    main .hero-section {
+        flex: 0 0 auto;
+        min-height: 0;
+        height: auto;
+        padding: 1px 18px 18px;
+        background-image:
+            linear-gradient(180deg, rgba(252, 231, 236, .94) 0%, rgba(252, 231, 236, .48) 36%, rgba(252, 231, 236, .12) 100%),
+            url('../img/HomePage/ColagemMulheres.png');
+        background-size: 100% 100%, min(100%, 430px) auto;
+        background-position: center, center calc(100% - 18px);
+        background-repeat: no-repeat;
+
+        & h1 {
+            width: min(24rem, 100%);
+            margin-top: 25px;
+            font-size: clamp(30px, 8.2vw, 37px);
+            line-height: 1.14;
+            text-wrap: balance;
+        }
+
+        & .btns-hero {
+            width: min(330px, 100%);
+            margin-top: 28px;
+            gap: 12px;
+            align-items: center;
+
+            & .btn-recurs,
+            & .left,
+            & .right {
+                align-self: center;
+                max-width: 100%;
+                padding: 11px 16px;
+                font-size: 12px;
+                transform: none;
+            }
+        }
+
+        & .arrow-down { display: none; }
+    }
+
+    main .contributor-section {
+        & .branch.top {
+            top: 38px;
+            left: 50%;
+            width: min(250px, 68vw);
+            opacity: .42;
+            transform: translateX(-50%);
+        }
+
+        & .texts-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        & .texts-container .title {
+            position: relative;
+            z-index: 1;
+        }
+    }
+}
+
+@media (max-width: 380px) {
+    main .hero-section {
+        min-height: 0;
+        padding-inline: 14px;
+
+        & h1 { font-size: 30px; }
+        & .btns-hero { width: min(300px, 100%); }
+        & .btns-hero .btn-recurs { font-size: 11px; }
     }
 }
