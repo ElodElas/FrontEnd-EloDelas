@@ -4,8 +4,46 @@
     const profileInputs = [...document.querySelectorAll('.camposIdentificacao input')];
     const editableControls = [...form.querySelectorAll('input, select, [data-add-contact]')];
     const message = document.querySelector('.mensagemPerfil');
+    const professionPrivacy = document.querySelector('.opcaoPrivacidade input');
+    const citySelect = document.querySelector('select[aria-label="Cidade"]');
+    const professionSelect = document.querySelector('select[aria-label="Profissão"]');
+    const PROFILE_PREFERENCES_KEY = 'eloPerfil_preferencias_v1';
     const modalRoot = document.querySelector('#perfilModalRoot');
     let isEditing = false;
+    let profilePreferences = {};
+
+    try {
+        profilePreferences = JSON.parse(localStorage.getItem(PROFILE_PREFERENCES_KEY) || '{}');
+        professionPrivacy.checked = profilePreferences.hideProfession === true;
+        if (profilePreferences.name) profileInputs[0].value = profilePreferences.name;
+        if (profilePreferences.email) profileInputs[1].value = profilePreferences.email;
+        if (profilePreferences.phone) profileInputs[2].value = profilePreferences.phone;
+        if (profilePreferences.city) citySelect.value = profilePreferences.city;
+        if (profilePreferences.profession) professionSelect.value = profilePreferences.profession;
+        if (profilePreferences.profilePhoto) {
+            document.querySelector('#fotoPerfil').innerHTML = `<img src="${profilePreferences.profilePhoto}" alt="Foto de Ana Beatriz">`;
+        }
+    } catch (error) {
+        professionPrivacy.checked = false;
+    }
+
+    const syncProfileIdentity = () => {
+        const name = profilePreferences.name || 'Ana Beatriz';
+        const greeting = document.querySelector('.cabecalhoPerfil h1');
+        const heart = document.createElement('span');
+        heart.textContent = '♡';
+        greeting.replaceChildren(document.createTextNode(`Olá, ${name}! `), heart);
+        const sidebarName = document.querySelector('.usuario .dadosUsuario strong');
+        const sidebarProfession = document.querySelector('.usuario .dadosUsuario small');
+        if (sidebarName) sidebarName.textContent = name;
+        if (sidebarProfession) sidebarProfession.textContent = profilePreferences.profession || 'Psicóloga';
+        const sidebarAvatar = document.querySelector('.usuario .avatar');
+        if (sidebarAvatar) {
+            if (profilePreferences.profilePhoto) sidebarAvatar.innerHTML = `<img src="${profilePreferences.profilePhoto}" alt="">`;
+            else sidebarAvatar.textContent = name.charAt(0).toUpperCase();
+        }
+    };
+    syncProfileIdentity();
 
     const openPostsModal = () => {
         let posts = [];
@@ -15,7 +53,8 @@
         } catch (error) {
             console.warn('Não foi possível carregar as publicações salvas.', error);
         }
-        const ownPosts = posts.filter((post) => post.ownerId === 'ana-beatriz' || (!post.anonymous && post.author === 'Ana Beatriz'));
+        const formerNames = ['Ana Beatriz', 'Ana Beatriz Costa', profilePreferences.name].filter(Boolean);
+        const ownPosts = posts.filter((post) => post.ownerId === 'ana-beatriz' || (!post.anonymous && formerNames.includes(post.author)));
         const dialog = document.createElement('section');
         dialog.className = 'perfilPublicacoesModal';
         dialog.setAttribute('role', 'dialog');
@@ -54,14 +93,42 @@
                 author.className = 'perfilPublicacaoAutora';
                 const avatar = document.createElement('span');
                 avatar.className = 'perfilPublicacaoAvatar';
-                avatar.textContent = post.anonymous ? 'A' : (post.author || 'Ana Beatriz').charAt(0).toUpperCase();
+                if (!post.anonymous && profilePreferences.profilePhoto) {
+                    const avatarImage = document.createElement('img');
+                    avatarImage.src = profilePreferences.profilePhoto;
+                    avatarImage.alt = '';
+                    avatar.append(avatarImage);
+                } else {
+                    avatar.textContent = post.anonymous ? 'A' : (post.author || 'Ana Beatriz').charAt(0).toUpperCase();
+                }
                 const authorInfo = document.createElement('div');
                 const authorName = document.createElement('strong');
                 authorName.textContent = post.anonymous ? 'Participante anônima' : (post.author || 'Ana Beatriz');
                 const date = document.createElement('small');
                 date.textContent = post.date || 'agora';
                 authorInfo.append(authorName, date);
-                author.append(avatar, authorInfo);
+                const deleteButton = document.createElement('button');
+                deleteButton.className = 'perfilPublicacaoExcluir';
+                deleteButton.type = 'button';
+                deleteButton.setAttribute('aria-label', 'Excluir esta publicação');
+                deleteButton.title = 'Excluir publicação';
+                deleteButton.innerHTML = '<i class="fa-regular fa-trash-can"></i>';
+                deleteButton.addEventListener('click', () => {
+                    try {
+                        const savedCommunity = JSON.parse(localStorage.getItem('eloComunidade_estado_v1') || '{}');
+                        const savedPosts = Array.isArray(savedCommunity.posts) ? savedCommunity.posts : [];
+                        const updatedPosts = savedPosts.filter((savedPost) => savedPost.id !== post.id);
+                        localStorage.setItem('eloComunidade_estado_v1', JSON.stringify({ ...savedCommunity, posts: updatedPosts }));
+                        card.remove();
+                        if (!list.querySelector('.perfilPublicacaoCard')) {
+                            list.innerHTML = '<div class="perfilPublicacoesVazio"><i class="fa-regular fa-heart"></i><h3>Você ainda não publicou</h3><p>Quando você compartilhar algo na comunidade, suas publicações aparecerão aqui.</p></div>';
+                        }
+                    } catch (error) {
+                        console.warn('Não foi possível excluir a publicação.', error);
+                        message.textContent = 'Não foi possível excluir a publicação. Tente novamente.';
+                    }
+                });
+                author.append(avatar, authorInfo, deleteButton);
                 card.append(author);
 
                 if (post.title) {
@@ -133,15 +200,58 @@
 
     editButton.addEventListener('click', () => {
         const wasEditing = isEditing;
+        if (wasEditing) {
+            try {
+                profilePreferences = {
+                    ...profilePreferences,
+                    name: profileInputs[0].value.trim(),
+                    email: profileInputs[1].value.trim(),
+                    phone: profileInputs[2].value.trim(),
+                    city: citySelect.value,
+                    profession: professionSelect.value,
+                    hideProfession: professionPrivacy.checked
+                };
+                localStorage.setItem(PROFILE_PREFERENCES_KEY, JSON.stringify(profilePreferences));
+                syncProfileIdentity();
+            } catch (error) {
+                console.warn('Não foi possível salvar a preferência de privacidade.', error);
+            }
+        }
         setEditing(!isEditing);
         if (wasEditing) message.textContent = 'Perfil atualizado nesta sessão.';
     });
 
-    document.querySelector('#inputFoto').addEventListener('change', (event) => {
+    document.querySelector('#inputFoto').addEventListener('change', async (event) => {
         const file = event.target.files[0];
         if (!file) return;
-        const imageUrl = URL.createObjectURL(file);
-        document.querySelector('#fotoPerfil').innerHTML = `<img src="${imageUrl}" alt="Foto de Ana Beatriz">`;
+        try {
+            let photoData;
+            if (window.createImageBitmap) {
+                const bitmap = await createImageBitmap(file);
+                const scale = Math.min(1, 512 / Math.max(bitmap.width, bitmap.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+                canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+                canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                bitmap.close();
+                photoData = canvas.toDataURL('image/jpeg', 0.82);
+            } else {
+                photoData = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            }
+            profilePreferences = { ...profilePreferences, profilePhoto: photoData };
+            localStorage.setItem(PROFILE_PREFERENCES_KEY, JSON.stringify(profilePreferences));
+            document.querySelector('#fotoPerfil').innerHTML = `<img src="${photoData}" alt="Foto de Ana Beatriz">`;
+            syncProfileIdentity();
+            message.textContent = 'Foto de perfil atualizada.';
+        } catch (error) {
+            console.warn('Não foi possível salvar a foto de perfil.', error);
+            message.textContent = 'Não foi possível salvar a foto. Tente uma imagem menor.';
+        }
     });
 
     document.querySelector('[data-add-contact]').addEventListener('click', () => {

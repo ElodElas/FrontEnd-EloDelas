@@ -927,3 +927,10 @@
     background-color: #BFA3E0;
     color: #FFFFFF;
 }
+
+.dashboardComunidade .avatarComunidade img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}

@@ -11,12 +11,36 @@
         return;
     }
 
+    const savedProfile = getProfilePreferences();
     const currentUser = {
         id: "ana-beatriz",
-        name: "Ana Beatriz",
-        profession: "Psicóloga",
-        initial: "A"
+        name: savedProfile.name || "Ana Beatriz",
+        profession: savedProfile.profession || "Psicóloga",
+        initial: (savedProfile.name || "Ana Beatriz").charAt(0).toUpperCase()
     };
+
+    const sidebarName = document.querySelector(".usuarioComunidade .dadosUsuarioComunidade strong");
+    const sidebarProfession = document.querySelector(".usuarioComunidade .dadosUsuarioComunidade small");
+    const sidebarAvatar = document.querySelector(".usuarioComunidade .avatarComunidade");
+    if (sidebarName) sidebarName.textContent = currentUser.name;
+    if (sidebarProfession) sidebarProfession.textContent = currentUser.profession;
+    if (sidebarAvatar) {
+        if (savedProfile.profilePhoto) sidebarAvatar.innerHTML = `<img src="${escapeHTML(savedProfile.profilePhoto)}" alt="">`;
+        else sidebarAvatar.textContent = currentUser.initial;
+    }
+
+    function getProfilePreferences() {
+        try {
+            return JSON.parse(localStorage.getItem("eloPerfil_preferencias_v1") || "{}");
+        } catch (error) {
+            return {};
+        }
+    }
+
+    function isCurrentUserPost(post) {
+        return post.ownerId === currentUser.id ||
+            (!post.anonymous && ["Ana Beatriz", "Ana Beatriz Costa", currentUser.name].includes(post.author));
+    }
 
     const seed = {
         posts: [
@@ -461,17 +485,18 @@
 
 
     function renderPost(post, detailed = false) {
+        const isOwnPost = isCurrentUserPost(post);
         const author = post.anonymous
             ? "Participante anônima"
-            : post.author;
-        const isOwnPost = post.ownerId === currentUser.id ||
-            (!post.anonymous && post.author === currentUser.name);
+            : isOwnPost ? currentUser.name : post.author;
 
+        const hideOwnProfession = isOwnPost && getProfilePreferences().hideProfession === true;
         const profession =
             !post.anonymous &&
-            post.showProfession &&
-            post.profession
-                ? `<span class="postProfissao">${escapeHTML(post.profession)}</span>`
+            !hideOwnProfession &&
+            (isOwnPost ? currentUser.profession : post.profession) &&
+            (isOwnPost || post.showProfession)
+                ? `<span class="postProfissao">${escapeHTML(isOwnPost ? currentUser.profession : post.profession)}</span>`
                 : "";
 
         return `
@@ -492,7 +517,9 @@
                     <span class="postAvatar">
                         ${post.anonymous
                             ? icon("fa-user-secret")
-                            : escapeHTML(author.charAt(0).toUpperCase())}
+                            : isOwnPost && getProfilePreferences().profilePhoto
+                                ? `<img src="${escapeHTML(getProfilePreferences().profilePhoto)}" alt="">`
+                                : escapeHTML(author.charAt(0).toUpperCase())}
                     </span>
 
                     <div>
@@ -709,20 +736,6 @@
                         </span>
                     </label>
 
-                    <label class="opcaoPrivacidade"
-                        id="hideProfessionOption">
-
-                        <input type="checkbox"
-                            name="hideProfession"
-                            id="postHideProfession">
-
-                        <span>
-                            <strong>Ocultar minha profissão</strong>
-                            <small>Seu nome continuará visível, mas sem a profissão.</small>
-                        </span>
-
-                    </label>
-
                 </fieldset>
 
                 <div class="avisoPrivacidade">
@@ -746,18 +759,6 @@
 
             </form>
         `;
-
-        const anonymous = body.querySelector("#postAnonymous");
-        const hide = body.querySelector("#postHideProfession");
-        const hideWrap = body.querySelector("#hideProfessionOption");
-
-        anonymous.addEventListener("change", () => {
-            hideWrap.classList.toggle("desabilitada", anonymous.checked);
-
-            if (anonymous.checked) {
-                hide.checked = true;
-            }
-        });
 
         body.querySelector("#postImageInput")
             .addEventListener("change", e => {
@@ -821,7 +822,7 @@
                     ownerId: currentUser.id,
                     author: anon ? "Participante anônima" : currentUser.name,
                     profession: anon ? "" : currentUser.profession,
-                    showProfession: !anon && data.get("hideProfession") !== "on",
+                    showProfession: !anon && getProfilePreferences().hideProfession !== true,
                     anonymous: anon,
                     title: String(data.get("title")).trim(),
                     text: String(data.get("text")).trim(),
@@ -1293,10 +1294,7 @@
             const post = state.posts.find(
                 item => item.id === deletePostButton.dataset.deletePost
             );
-            const isOwnPost = post && (
-                post.ownerId === currentUser.id ||
-                (!post.anonymous && post.author === currentUser.name)
-            );
+            const isOwnPost = post && isCurrentUserPost(post);
 
             if (!isOwnPost) return;
 
