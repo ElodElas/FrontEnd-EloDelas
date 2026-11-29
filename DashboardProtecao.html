@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="css/DashboardBase.css">
     <link rel="stylesheet" href="css/DashboardProtecao.css">
     <link rel="stylesheet" href="css/DashboardProtecaoModais.css">
+    <link rel="stylesheet" href="css/DashboardMenu.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,6 +16,8 @@
 </head>
 <body>
 <main class="dashboardProtecao">
+    <div class="mobileDashboardHeader"><a href="index.html" aria-label="Elo d'Elas - início"><img src="img/LogoNegativa.png" alt="Elo d'Elas"></a><button class="dashboardMenuToggle" type="button" aria-label="Abrir navegação" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    <button class="dashboardMenuBackdrop" type="button" aria-label="Fechar navegação" hidden></button>
     <aside class="barraLateral">
         <a class="marca" href="PagLogin.html" aria-label="Elo d'Elas - início">
             <img src="img/LogoNegativa.png" alt="Elo d'Elas">
@@ -108,5 +111,6 @@
 </main>
 <div id="modalRootProtecao"></div>
 <script src="js/DashboardProtecao.js" defer></script>
+<script src="js/DashboardMenu.js" defer></script>
 </body>
 </html>

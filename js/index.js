@@ -141,3 +141,34 @@ window.addEventListener('resize', render)
 carousel.addEventListener('dragstart', (e) => e.preventDefault())
 
 render()
+
+const header = document.querySelector('header')
+const menuToggle = document.querySelector('.menu-toggle')
+const mainNav = document.querySelector('#main-nav')
+
+if (header && menuToggle && mainNav) {
+    const setMenuOpen = (isOpen) => {
+        header.classList.toggle('menu-open', isOpen)
+        menuToggle.setAttribute('aria-expanded', String(isOpen))
+        menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu')
+    }
+
+    menuToggle.addEventListener('click', () => {
+        setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true')
+    })
+
+    mainNav.addEventListener('click', (event) => {
+        if (event.target.closest('a, .btn-nav')) setMenuOpen(false)
+    })
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+            setMenuOpen(false)
+            menuToggle.focus()
+        }
+    })
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 600) setMenuOpen(false)
+    })
+}

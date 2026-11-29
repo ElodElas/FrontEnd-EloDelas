@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/DashboardBase.css">
     <link rel="stylesheet" href="css/DashboardOportunidade.css">
     <link rel="stylesheet" href="css/DashboardOportunidadeModais.css">
+    <link rel="stylesheet" href="css/DashboardMenu.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +20,8 @@
 
 <body>
 <main class="dashboardAjuda dashboardOportunidade">
+    <div class="mobileDashboardHeader"><a href="index.html" aria-label="Elo d'Elas - início"><img src="img/LogoNegativa.png" alt="Elo d'Elas"></a><button class="dashboardMenuToggle" type="button" aria-label="Abrir navegação" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    <button class="dashboardMenuBackdrop" type="button" aria-label="Fechar navegação" hidden></button>
 
     <aside class="barraLateral">
         <a class="marca" href="PagLogin.html" aria-label="Elo d'Elas">
@@ -230,5 +233,6 @@
 </div>
 
 <script src="js/DashboardOportunidade.js"></script>
+<script src="js/DashboardMenu.js" defer></script>
 </body>
 </html>

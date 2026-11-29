@@ -92,40 +92,137 @@ header {
 
 @media (max-width: 600px) {
     header {
-        flex-direction: column;
-        gap: 8px;
-        padding: 8px 12px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 44px;
+        align-items: center;
+        gap: 0 10px;
+        padding: 8px 16px;
     }
 
     header > a {
         display: flex;
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
     }
 
     header > a .logo img {
-        height: 58px;
+        display: block;
+        height: 52px;
     }
 
+    .menu-toggle {
+        display: flex;
+        grid-column: 2;
+        grid-row: 1;
+        width: 44px;
+        height: 44px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 21px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--c5);
+        transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+
     header nav {
+        display: flex;
+        grid-column: 1 / -1;
+        grid-row: 2;
         width: 100%;
-        justify-content: space-between;
-        gap: 8px;
+        min-height: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: 0;
+        padding: 0 2px;
+        overflow: hidden;
+        border-top: 1px solid transparent;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: max-height .48s cubic-bezier(.22, .75, .25, 1),
+            padding .48s cubic-bezier(.22, .75, .25, 1),
+            gap .48s cubic-bezier(.22, .75, .25, 1),
+            opacity .3s ease,
+            transform .48s cubic-bezier(.22, .75, .25, 1),
+            border-color .3s ease,
+            visibility 0s linear .48s;
+    }
+
+    header.menu-open nav {
+        max-height: 320px;
+        gap: 14px;
+        padding: 14px 2px 5px;
+        border-top-color: rgba(144, 57, 99, .15);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition: max-height .48s cubic-bezier(.22, .75, .25, 1),
+            padding .48s cubic-bezier(.22, .75, .25, 1),
+            gap .48s cubic-bezier(.22, .75, .25, 1),
+            opacity .3s ease,
+            transform .48s cubic-bezier(.22, .75, .25, 1),
+            border-color .3s ease,
+            visibility 0s;
     }
 
     header nav ul {
-        gap: 10px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(10px, 5vw, 24px);
     }
 
+    header nav ul li:nth-child(2) { order: 2; }
+    header nav ul li:nth-child(3) { order: 3; }
+
     header nav ul a {
+        display: block;
+        padding: 10px 8px;
         font-size: 12px;
     }
 
     header nav .btns-nav {
-        gap: 6px;
+        display: flex;
+        gap: 9px;
     }
 
     header nav .btn-nav {
-        font-size: 11px;
-        padding: 8px 9px;
-        border-radius: 10px;
+        flex: 1;
+        min-height: 42px;
+        font-size: 13px;
+        padding: 8px 12px;
+        border-radius: 12px;
     }
+}
+
+.menu-toggle { display: none; }
+
+@media (max-width: 600px) {
+    .menu-toggle { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 600px) {
+    header nav,
+    header.menu-open nav { transition: none; }
 }

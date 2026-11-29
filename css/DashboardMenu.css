@@ -1,0 +1,178 @@
+.mobileDashboardHeader { display: none; }
+
+@media (max-width: 850px) {
+    :root { --dashboard-drawer-width: min(82vw, 340px); }
+
+    main.dashboardAjuda,
+    main.dashboardComunidade,
+    main.dashboardOportunidade,
+    main.dashboardProtecao,
+    main.dashboardPerfil {
+        display: flex;
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+        flex-direction: column;
+    }
+
+    .mobileDashboardHeader {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        flex: 0 0 68px;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        height: 68px;
+        padding: 8px 18px;
+        background: #903963;
+        box-shadow: 0 3px 10px rgba(42, 10, 34, .16);
+    }
+
+    .mobileDashboardHeader > a { display: flex; align-items: center; }
+    .mobileDashboardHeader img { display: block; width: 104px; max-height: 48px; object-fit: contain; }
+
+    .dashboardMenuToggle {
+        display: flex;
+        width: 44px;
+        height: 44px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .dashboardMenuToggle span { width: 26px; height: 3px; border-radius: 3px; background: #fff; transition: transform .2s ease, opacity .2s ease; }
+    .dashboardMenuToggle[aria-expanded="true"] span:first-child { transform: translateY(9px) rotate(45deg); }
+    .dashboardMenuToggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .dashboardMenuToggle[aria-expanded="true"] span:last-child { transform: translateY(-9px) rotate(-45deg); }
+
+    .dashboardMenuBackdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 49;
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: rgba(0, 0, 0, .52);
+        cursor: pointer;
+    }
+    .dashboardMenuBackdrop[hidden] { display: none; }
+
+    .mobileDashboardHeader ~ .barraLateral,
+    .mobileDashboardHeader ~ .barraLateralComunidade {
+        position: fixed;
+        z-index: 50;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        align-self: auto;
+        width: var(--dashboard-drawer-width);
+        max-width: none;
+        min-width: 0;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        margin: 0;
+        padding: 25px 20px 22px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        background: #903963;
+        box-shadow: 8px 0 28px rgba(25, 7, 21, .22);
+        transform: translateX(-105%);
+        transition: transform .48s cubic-bezier(.22, .75, .25, 1);
+    }
+
+    .mobileDashboardHeader ~ .barraLateral.dashboardDrawerOpen,
+    .mobileDashboardHeader ~ .barraLateralComunidade.dashboardDrawerOpen { transform: translateX(0); }
+
+    .mobileDashboardHeader ~ .barraLateral .marca,
+    .mobileDashboardHeader ~ .barraLateralComunidade .marcaComunidade {
+        width: 100%;
+        margin: 8px 0 30px;
+    }
+    .mobileDashboardHeader ~ .barraLateral .marca img,
+    .mobileDashboardHeader ~ .barraLateralComunidade .marcaComunidade img { width: 128px; }
+
+    .mobileDashboardHeader ~ .barraLateral .navegacao,
+    .mobileDashboardHeader ~ .barraLateralComunidade .navegacaoComunidade {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .mobileDashboardHeader ~ .barraLateral .itemNavegacao,
+    .mobileDashboardHeader ~ .barraLateralComunidade .itemNavegacaoComunidade {
+        display: flex;
+        width: 100%;
+        min-height: 44px;
+        align-items: center;
+        gap: 13px;
+        padding: 11px 12px;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .mobileDashboardHeader ~ .barraLateral .itemNavegacao span,
+    .mobileDashboardHeader ~ .barraLateralComunidade .itemNavegacaoComunidade span { display: inline; }
+    .mobileDashboardHeader ~ .barraLateral .itemNavegacao i,
+    .mobileDashboardHeader ~ .barraLateralComunidade .itemNavegacaoComunidade i { width: 20px; font-size: 15px; }
+
+    .mobileDashboardHeader ~ .barraLateral .recado,
+    .mobileDashboardHeader ~ .barraLateral .usuario,
+    .mobileDashboardHeader ~ .barraLateralComunidade .recadoComunidade,
+    .mobileDashboardHeader ~ .barraLateralComunidade .usuarioComunidade { display: flex; }
+
+    .mobileDashboardHeader ~ .barraLateral .recado,
+    .mobileDashboardHeader ~ .barraLateralComunidade .recadoComunidade { margin-top: auto; margin-bottom: 18px; }
+    .mobileDashboardHeader ~ .barraLateral .usuario,
+    .mobileDashboardHeader ~ .barraLateralComunidade .usuarioComunidade { margin-bottom: 3px; }
+
+    body.dashboardDrawerActive { overflow: hidden; }
+
+    body.dashboardDrawerActive .mobileDashboardHeader {
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 60;
+        justify-content: flex-end;
+        width: calc(100% - var(--dashboard-drawer-width));
+        padding-right: 12px;
+        background: transparent;
+        box-shadow: none;
+        pointer-events: none;
+    }
+    body.dashboardDrawerActive .mobileDashboardHeader > a { display: none; }
+    body.dashboardDrawerActive .dashboardMenuToggle {
+        pointer-events: auto;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 380px) {
+    :root { --dashboard-drawer-width: min(88vw, 320px); }
+    .mobileDashboardHeader { height: 62px; flex-basis: 62px; padding-inline: 14px; }
+    .mobileDashboardHeader img { width: 94px; }
+    .mobileDashboardHeader ~ .barraLateral,
+    .mobileDashboardHeader ~ .barraLateralComunidade { width: var(--dashboard-drawer-width); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboardMenuToggle span,
+    .mobileDashboardHeader ~ .barraLateral,
+    .mobileDashboardHeader ~ .barraLateralComunidade { transition: none; }
+}
