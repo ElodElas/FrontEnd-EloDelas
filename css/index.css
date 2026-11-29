@@ -407,17 +407,17 @@ main {
         }
 
         & .tree-copy-community {
-            left: 10%;
-            top: 14%;
+            left: 2%;
+            top: 10%;
         }
 
         & .tree-copy-opportunities {
-            right: 11%;
-            top: 37%;
+            right: 2%;
+            top: 27%;
         }
 
         & .tree-copy-wellbeing {
-            left: 17%;
+            left: 2%;
             top: 58%;
             width: min(29vw, 380px);
 
@@ -428,8 +428,8 @@ main {
         }
 
         & .tree-copy-protection {
-            right: 9%;
-            top: 80%;
+            right: 2%;
+            top: 75%;
         }
 
         & .tree-wave {
@@ -773,11 +773,11 @@ footer {
             width: 29%;
 
             & h2 {
-                font-size: clamp(24px, 3.2vw, 34px);
+                font-size: clamp(23px, 3.2vw, 33px);
             }
 
             & p {
-                font-size: clamp(13px, 1.6vw, 16px);
+                font-size: clamp(12px, 1.6vw, 15px);
             }
         }
 
@@ -785,7 +785,7 @@ footer {
             width: 38%;
 
             & h2 {
-                font-size: clamp(21px, 2.6vw, 28px);
+                font-size: clamp(20px, 2.6vw, 27px);
             }
         }
     }
@@ -899,11 +899,11 @@ footer {
             width: 39%;
 
             & h2 {
-                font-size: clamp(18px, 5vw, 26px);
+                font-size: clamp(17px, 5vw, 25px);
             }
 
             & p {
-                font-size: clamp(12px, 3.2vw, 15px);
+                font-size: clamp(11px, 3.2vw, 14px);
             }
         }
 
@@ -911,7 +911,7 @@ footer {
             width: 54%;
 
             & h2 {
-                font-size: clamp(16px, 4.2vw, 22px);
+                font-size: clamp(15px, 4.2vw, 21px);
             }
         }
 
@@ -925,7 +925,7 @@ footer {
             width: 32px;
             height: 32px;
             margin-bottom: 6px;
-            font-size: 20px;
+            font-size: 19px;
         }
 
         & .tree-wave-top {
