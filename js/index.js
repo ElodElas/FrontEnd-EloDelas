@@ -46,9 +46,13 @@ function render() {
         if (abs <= 1) {
 
             x = d * e
-            scale = carousel.clientWidth < 600
-                ? 1 + (0.72 - 1) * abs
-                : escalaCentro + (escalaLado - escalaCentro) * abs
+            if (carousel.clientWidth < 600) {
+                scale = 1 + (0.72 - 1) * abs
+            } else if (carousel.clientWidth < 1100) {
+                scale = 1.08 + (0.78 - 1.08) * abs
+            } else {
+                scale = escalaCentro + (escalaLado - escalaCentro) * abs
+            }
             blur = 0
         } else {
 
