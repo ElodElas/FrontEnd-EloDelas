@@ -7,40 +7,48 @@
     const professionPrivacy = document.querySelector('.opcaoPrivacidade input');
     const citySelect = document.querySelector('select[aria-label="Cidade"]');
     const professionSelect = document.querySelector('select[aria-label="Profissão"]');
-    const PROFILE_PREFERENCES_KEY = 'eloPerfil_preferencias_v1';
     const modalRoot = document.querySelector('#perfilModalRoot');
     let isEditing = false;
-    let profilePreferences = {};
+    let profilePreferences = window.EloAuth?.getProfile() || {};
 
     try {
-        profilePreferences = JSON.parse(localStorage.getItem(PROFILE_PREFERENCES_KEY) || '{}');
         professionPrivacy.checked = profilePreferences.hideProfession === true;
         if (profilePreferences.name) profileInputs[0].value = profilePreferences.name;
         if (profilePreferences.email) profileInputs[1].value = profilePreferences.email;
         if (profilePreferences.phone) profileInputs[2].value = profilePreferences.phone;
         if (profilePreferences.city) citySelect.value = profilePreferences.city;
-        if (profilePreferences.profession) professionSelect.value = profilePreferences.profession;
+        if (profilePreferences.profession) {
+            if (![...professionSelect.options].some((option) => option.value === profilePreferences.profession)) {
+                const customProfession = new Option(profilePreferences.profession, profilePreferences.profession);
+                professionSelect.add(customProfession, professionSelect.options.length - 1);
+            }
+            professionSelect.value = profilePreferences.profession;
+        }
         if (profilePreferences.profilePhoto) {
-            document.querySelector('#fotoPerfil').innerHTML = `<img src="${profilePreferences.profilePhoto}" alt="Foto de Ana Beatriz">`;
+            document.querySelector('#fotoPerfil').innerHTML = `<img src="${profilePreferences.profilePhoto}" alt="Foto de perfil">`;
         }
     } catch (error) {
         professionPrivacy.checked = false;
     }
 
     const syncProfileIdentity = () => {
-        const name = profilePreferences.name || 'Ana Beatriz';
+        const name = profilePreferences.name || '';
         const greeting = document.querySelector('.cabecalhoPerfil h1');
-        const heart = document.createElement('span');
-        heart.textContent = '♡';
-        greeting.replaceChildren(document.createTextNode(`Olá, ${name}! `), heart);
+        if (name) {
+            const heart = document.createElement('span');
+            heart.textContent = '♡';
+            greeting.replaceChildren(document.createTextNode(`Olá, ${name}! `), heart);
+        } else {
+            greeting.textContent = 'Meu perfil';
+        }
         const sidebarName = document.querySelector('.usuario .dadosUsuario strong');
         const sidebarProfession = document.querySelector('.usuario .dadosUsuario small');
-        if (sidebarName) sidebarName.textContent = name;
-        if (sidebarProfession) sidebarProfession.textContent = profilePreferences.profession || 'Psicóloga';
+        if (sidebarName) sidebarName.textContent = name || 'Visitante';
+        if (sidebarProfession) sidebarProfession.textContent = profilePreferences.profession || '';
         const sidebarAvatar = document.querySelector('.usuario .avatar');
         if (sidebarAvatar) {
             if (profilePreferences.profilePhoto) sidebarAvatar.innerHTML = `<img src="${profilePreferences.profilePhoto}" alt="">`;
-            else sidebarAvatar.textContent = name.charAt(0).toUpperCase();
+            else sidebarAvatar.textContent = name ? name.charAt(0).toUpperCase() : '?';
         }
     };
     syncProfileIdentity();
@@ -53,8 +61,7 @@
         } catch (error) {
             console.warn('Não foi possível carregar as publicações salvas.', error);
         }
-        const formerNames = ['Ana Beatriz', 'Ana Beatriz Costa', profilePreferences.name].filter(Boolean);
-        const ownPosts = posts.filter((post) => post.ownerId === 'ana-beatriz' || (!post.anonymous && formerNames.includes(post.author)));
+        const ownPosts = posts.filter((post) => profilePreferences.id && post.ownerId === profilePreferences.id);
         const dialog = document.createElement('section');
         dialog.className = 'perfilPublicacoesModal';
         dialog.setAttribute('role', 'dialog');
@@ -99,11 +106,11 @@
                     avatarImage.alt = '';
                     avatar.append(avatarImage);
                 } else {
-                    avatar.textContent = post.anonymous ? 'A' : (post.author || 'Ana Beatriz').charAt(0).toUpperCase();
+                    avatar.textContent = post.anonymous ? 'A' : (post.author || profilePreferences.name || '?').charAt(0).toUpperCase();
                 }
                 const authorInfo = document.createElement('div');
                 const authorName = document.createElement('strong');
-                authorName.textContent = post.anonymous ? 'Participante anônima' : (post.author || 'Ana Beatriz');
+                authorName.textContent = post.anonymous ? 'Participante anônima' : (profilePreferences.name || post.author || 'Usuária');
                 const date = document.createElement('small');
                 date.textContent = post.date || 'agora';
                 authorInfo.append(authorName, date);
@@ -202,16 +209,14 @@
         const wasEditing = isEditing;
         if (wasEditing) {
             try {
-                profilePreferences = {
-                    ...profilePreferences,
+                profilePreferences = window.EloAuth.saveProfile({
                     name: profileInputs[0].value.trim(),
                     email: profileInputs[1].value.trim(),
                     phone: profileInputs[2].value.trim(),
                     city: citySelect.value,
                     profession: professionSelect.value,
                     hideProfession: professionPrivacy.checked
-                };
-                localStorage.setItem(PROFILE_PREFERENCES_KEY, JSON.stringify(profilePreferences));
+                });
                 syncProfileIdentity();
             } catch (error) {
                 console.warn('Não foi possível salvar a preferência de privacidade.', error);
@@ -244,8 +249,8 @@
                 });
             }
             profilePreferences = { ...profilePreferences, profilePhoto: photoData };
-            localStorage.setItem(PROFILE_PREFERENCES_KEY, JSON.stringify(profilePreferences));
-            document.querySelector('#fotoPerfil').innerHTML = `<img src="${photoData}" alt="Foto de Ana Beatriz">`;
+            profilePreferences = window.EloAuth.saveProfile({ profilePhoto: photoData });
+            document.querySelector('#fotoPerfil').innerHTML = `<img src="${photoData}" alt="Foto de perfil">`;
             syncProfileIdentity();
             message.textContent = 'Foto de perfil atualizada.';
         } catch (error) {

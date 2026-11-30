@@ -1,0 +1,7 @@
+body[data-auth-required] { visibility: hidden; }
+.campoMensagemValidacao { min-height: 0; margin: -8px 2px 0; color: #a02d55; font-size: 11px; line-height: 1.35; }
+.campoMensagemValidacao:empty { display: none; }
+.campo[aria-invalid="true"] { border-color: #a02d55; box-shadow: 0 0 0 2px rgba(160, 45, 85, .1); }
+.mensagemFormularioAuth { min-height: 0; color: #a02d55; font-size: 12px; text-align: center; }
+.mensagemFormularioAuth:empty { display: none; }
+.campo-outra-profissao[hidden] { display: none; }

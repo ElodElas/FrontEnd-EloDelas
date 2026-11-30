@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="css/DashboardComunidadeModais.css">
     <link rel="stylesheet" href="css/DashboardMenu.css">
     <link rel="stylesheet" href="css/DashboardMotion.css">
+    <link rel="stylesheet" href="css/AuthLocal.css">
     <link rel="stylesheet" href="css/GlobalScrollbars.css">
 
 
@@ -37,7 +38,7 @@
     >
 </head>
 
-<body>
+<body data-auth-required>
 
     <main class="dashboardComunidade">
         <div class="mobileDashboardHeader"><a href="index.html" aria-label="Elo d'Elas - início"><img src="img/LogoNegativa.png" alt="Elo d'Elas"></a><button class="dashboardMenuToggle" type="button" aria-label="Abrir navegação" aria-expanded="false"><span></span><span></span><span></span></button></div>
@@ -88,13 +89,13 @@
                 <p>A força feminina é mostrada com mulheres conectadas.</p>
             </section>
 
-            <a href="PerfilUsuaria.html" class="usuarioComunidade" aria-label="Abrir perfil de Ana Beatriz">
+            <a href="PerfilUsuaria.html" class="usuarioComunidade" aria-label="Abrir meu perfil">
 
-                <span class="avatarComunidade" aria-hidden="true">C</span>
+                <span class="avatarComunidade" aria-hidden="true">?</span>
 
                 <span class="dadosUsuarioComunidade">
-                    <strong>Ana Beatriz</strong>
-                    <small>Psicóloga</small>
+                    <strong>Visitante</strong>
+                    <small></small>
                 </span>
 
             </a>
@@ -123,7 +124,7 @@
             <header class="cabecalhoComunidade">
 
                 <div class="saudacaoComunidade">
-                    <h1>Olá, Ana Beatriz! ♡</h1>
+                    <h1>Olá! ♡</h1>
                     <p>Que bom ter você por aqui!</p>
                 </div>
 
@@ -448,6 +449,7 @@
     <div id="modalRoot"></div>
 
 
+    <script src="js/AuthLocal.js" defer></script>
     <script src="js/DashboardComunidade.js" defer></script>
     <script src="js/DashboardMenu.js" defer></script>
     <script src="js/DashboardMotion.js" defer></script>

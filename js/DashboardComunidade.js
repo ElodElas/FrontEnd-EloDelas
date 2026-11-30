@@ -13,10 +13,10 @@
 
     const savedProfile = getProfilePreferences();
     const currentUser = {
-        id: "ana-beatriz",
-        name: savedProfile.name || "Ana Beatriz",
-        profession: savedProfile.profession || "Psicóloga",
-        initial: (savedProfile.name || "Ana Beatriz").charAt(0).toUpperCase()
+        id: savedProfile.id || "local-user",
+        name: savedProfile.name || "Usuária",
+        profession: savedProfile.profession || "",
+        initial: (savedProfile.name || "Usuária").charAt(0).toUpperCase()
     };
 
     const sidebarName = document.querySelector(".usuarioComunidade .dadosUsuarioComunidade strong");
@@ -30,16 +30,16 @@
     }
 
     function getProfilePreferences() {
+        if (window.EloAuth) return window.EloAuth.getProfile() || {};
         try {
-            return JSON.parse(localStorage.getItem("eloPerfil_preferencias_v1") || "{}");
+            return {};
         } catch (error) {
             return {};
         }
     }
 
     function isCurrentUserPost(post) {
-        return post.ownerId === currentUser.id ||
-            (!post.anonymous && ["Ana Beatriz", "Ana Beatriz Costa", currentUser.name].includes(post.author));
+        return Boolean(currentUser.id && post.ownerId === currentUser.id);
     }
 
     const seed = {
@@ -190,11 +190,11 @@
                         own: false
                     },
                     {
-                        author: "Ana Beatriz",
+                        author: "Fernanda Lima",
                         initial: "A",
                         text: "Acho muito importante isso! Às vezes, pequenos momentos já fazem diferença na rotina.",
                         time: "10:11",
-                        own: true
+                        own: false
                     },
                     {
                         author: "Beatriz Santos",

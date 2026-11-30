@@ -8,6 +8,7 @@
     <link rel="shortcut icon" href="./img/LogoElod'Elas1.png" type="image/x-icon">
     <link rel="stylesheet" href="./css/Header.css">
     <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="css/AuthLocal.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -48,10 +49,10 @@
             <h1>Mais que um site, é uma rede de apoio.</h1>
 
             <div class="btns-hero">
-                <button class="btn-recurs pink left">Orientações de Segurança</button>
-                <button class="btn-recurs purple right" onclick="document.location='DashboardOportunidade'">Vagas de Emprego</button>
-                <button class="btn-recurs purple left">Mapa de Serviços de Apoio</button>
-                <button class="btn-recurs pink right" onclick="document.location='DashboardAjuda'">Cuidados
+                <button class="btn-recurs pink left" type="button" data-protected-href="DashboardProtecao.html">Orientações de Segurança</button>
+                <button class="btn-recurs purple right" type="button" data-protected-href="DashboardOportunidade.html">Vagas de Emprego</button>
+                <button class="btn-recurs purple left" type="button" data-protected-href="DashboardProtecao.html">Mapa de Serviços de Apoio</button>
+                <button class="btn-recurs pink right" type="button" data-protected-href="DashboardAjuda.html">Cuidados
                     Pessoais</button>
             </div>
 
@@ -253,6 +254,7 @@
     </footer>
 
     <script src="./js/index.js"></script>
+    <script src="js/AuthLocal.js" defer></script>
 </body>
 
 </html>

@@ -8,6 +8,7 @@
     <link rel="shortcut icon" href="./img/LogoElod'Elas1.png" type="image/x-icon">
 
     <link rel="stylesheet" href="css/PagCadastro.css">
+    <link rel="stylesheet" href="css/AuthLocal.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,7 +25,7 @@
         <section class="dados-pagina">
             <h1>Cadastre-se e faça parte dessa comunidade</h1>
 
-            <form class="formulario-cadastro" action="#" method="post" enctype="multipart/form-data">
+            <form class="formulario-cadastro" id="formCadastroLocal" action="#" method="post" enctype="multipart/form-data" novalidate>
                 <label class="campo campo-nome">
                     <i class="fa-regular fa-user" aria-hidden="true"></i>
                     <input type="text" name="nome" placeholder="Nome" autocomplete="name" required>
@@ -44,12 +45,29 @@
                     <i class="fa-solid fa-address-card" aria-hidden="true"></i>
                     <select name="profissao" aria-label="Profissão" required>
                         <option value="" disabled selected>Profissão</option>
-                        <option value="empreendedora">Empreendedora</option>
-                        <option value="estudante">Estudante</option>
-                        <option value="profissional">Profissional</option>
-                        <option value="outra">Outra</option>
+                        <option value="Estudante">Estudante</option>
+                        <option value="Administradora">Administradora</option>
+                        <option value="Assistente Administrativa">Assistente Administrativa</option>
+                        <option value="Analista">Analista</option>
+                        <option value="Contadora">Contadora</option>
+                        <option value="Professora">Professora</option>
+                        <option value="Psicóloga">Psicóloga</option>
+                        <option value="Enfermeira">Enfermeira</option>
+                        <option value="Vendedora">Vendedora</option>
+                        <option value="Empreendedora">Empreendedora</option>
+                        <option value="Desenvolvedora">Desenvolvedora</option>
+                        <option value="Designer">Designer</option>
+                        <option value="Recursos Humanos">Recursos Humanos</option>
+                        <option value="Autônoma">Autônoma</option>
+                        <option value="Desempregada">Desempregada</option>
+                        <option value="Outra">Outra</option>
                     </select>
                     <i class="fa-solid fa-chevron-down seta-select" aria-hidden="true"></i>
+                </label>
+
+                <label class="campo campo-outra-profissao" data-outra-profissao hidden>
+                    <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                    <input type="text" name="outra-profissao" placeholder="Informe sua profissão" autocomplete="organization-title">
                 </label>
 
                 <label class="campo campo-senha">
@@ -79,12 +97,16 @@
                     <span>Aceito os <a href="#termos">termos de política e privacidade</a></span>
                 </label>
 
+                <p class="mensagemFormularioAuth" id="mensagemCadastro" aria-live="polite"></p>
+
                 <button class="botao-cadastrar" type="submit">Cadastre-se</button>
             </form>
 
             <p class="possui-conta">Já faz parte dessa comunidade? <a href="PagLogin.html">Faça Login</a></p>
         </section>
     </main>
+    <script src="js/AuthLocal.js" defer></script>
+    <script src="js/RegistroLocal.js" defer></script>
 </body>
 
 </html>

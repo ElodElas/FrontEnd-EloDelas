@@ -9,13 +9,14 @@
     <link rel="stylesheet" href="css/DashboardProtecaoModais.css">
     <link rel="stylesheet" href="css/DashboardMenu.css">
     <link rel="stylesheet" href="css/DashboardMotion.css">
+    <link rel="stylesheet" href="css/AuthLocal.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/GlobalScrollbars.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
-<body>
+<body data-auth-required>
 <main class="dashboardProtecao">
     <div class="mobileDashboardHeader"><a href="index.html" aria-label="Elo d'Elas - início"><img src="img/LogoNegativa.png" alt="Elo d'Elas"></a><button class="dashboardMenuToggle" type="button" aria-label="Abrir navegação" aria-expanded="false"><span></span><span></span><span></span></button></div>
     <button class="dashboardMenuBackdrop" type="button" aria-label="Fechar navegação" hidden></button>
@@ -34,9 +35,9 @@
             <h2>Juntas somos mais fortes.</h2>
             <p>A força feminina é mostrada com mulheres conectadas.</p>
         </section>
-        <a href="PerfilUsuaria.html" class="usuario" aria-label="Abrir perfil de Ana Beatriz">
-            <span class="avatar" aria-hidden="true">C</span>
-            <span class="dadosUsuario"><strong>Ana Beatriz</strong><small>Psicóloga</small></span>
+        <a href="PerfilUsuaria.html" class="usuario" aria-label="Abrir meu perfil">
+            <span class="avatar" aria-hidden="true">?</span>
+            <span class="dadosUsuario"><strong>Visitante</strong><small></small></span>
         </a>
     </aside>
 
@@ -46,7 +47,7 @@
 
         <header class="cabecalhoProtecao">
             <div class="saudacaoProtecao">
-                <h1>Olá, Ana Beatriz! <span aria-hidden="true">♡</span></h1>
+                <h1>Olá! <span aria-hidden="true">♡</span></h1>
                 <p>Que bom ter você por aqui!</p>
             </div>
             <a class="botaoEmergencia" href="#canais-oficiais"><i class="fa-solid fa-circle-exclamation"></i> Emergência</a>
@@ -111,6 +112,7 @@
     </section>
 </main>
 <div id="modalRootProtecao"></div>
+<script src="js/AuthLocal.js" defer></script>
 <script src="js/DashboardProtecao.js" defer></script>
 <script src="js/DashboardMenu.js" defer></script>
 <script src="js/DashboardMotion.js" defer></script>

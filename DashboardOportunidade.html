@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/DashboardOportunidadeModais.css">
     <link rel="stylesheet" href="css/DashboardMenu.css">
     <link rel="stylesheet" href="css/DashboardMotion.css">
+    <link rel="stylesheet" href="css/AuthLocal.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
-<body>
+<body data-auth-required>
 <main class="dashboardAjuda dashboardOportunidade">
     <div class="mobileDashboardHeader"><a href="index.html" aria-label="Elo d'Elas - início"><img src="img/LogoNegativa.png" alt="Elo d'Elas"></a><button class="dashboardMenuToggle" type="button" aria-label="Abrir navegação" aria-expanded="false"><span></span><span></span><span></span></button></div>
     <button class="dashboardMenuBackdrop" type="button" aria-label="Fechar navegação" hidden></button>
@@ -61,11 +62,11 @@
             <p>A força feminina é mostrada com mulheres conectadas.</p>
         </section>
 
-        <a href="PerfilUsuaria.html" class="usuario" aria-label="Abrir perfil de Ana Beatriz">
-            <span class="avatar" aria-hidden="true">C</span>
+        <a href="PerfilUsuaria.html" class="usuario" aria-label="Abrir meu perfil">
+            <span class="avatar" aria-hidden="true">?</span>
             <span class="dadosUsuario">
-                <strong>Ana Beatriz</strong>
-                <small>Psicóloga</small>
+                <strong>Visitante</strong>
+                <small></small>
             </span>
         </a>
     </aside>
@@ -77,7 +78,7 @@
 
         <header class="cabecalhoOportunidade">
             <div class="saudacaoUsuario">
-                <h1>Olá, Ana Beatriz! <span>♡</span></h1>
+                <h1>Olá! <span>♡</span></h1>
                 <p>Que bom ter você por aqui!</p>
             </div>
 
@@ -233,7 +234,8 @@
     </section>
 </div>
 
-<script src="js/DashboardOportunidade.js"></script>
+<script src="js/AuthLocal.js" defer></script>
+<script src="js/DashboardOportunidade.js" defer></script>
 <script src="js/DashboardMenu.js" defer></script>
 <script src="js/DashboardMotion.js" defer></script>
 </body>
