@@ -9,7 +9,7 @@ body {
     min-height: 100vh;
     background: #fbf5f6;
     color: #272727;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Roboto', sans-serif;
 }
 
 .pag-cadastro {
@@ -46,7 +46,8 @@ body {
     margin-bottom: 18px;
     color: #963a69;
     font-size: 20px;
-    font-weight: 400;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
     text-align: center;
 }
 
@@ -85,7 +86,7 @@ body {
     outline: 0;
     background: transparent;
     color: #963a69;
-    font: 400 14px 'Poppins', sans-serif;
+    font: 400 14px 'Roboto', sans-serif;
 }
 
 .campo input::placeholder,
@@ -187,7 +188,7 @@ body {
     border-radius: 9px;
     background: #963a69;
     color: #fff;
-    font: 700 16px 'Poppins', sans-serif;
+    font: 700 16px 'Roboto', sans-serif;
     cursor: pointer;
     transition: background-color .2s ease;
 }

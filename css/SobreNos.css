@@ -8,7 +8,7 @@
     display: flex;
     flex-direction: column;
     color: var(--about-ink);
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Roboto', sans-serif;
 }
 
 .sobre-nos-page main { flex: 1; }
@@ -44,7 +44,7 @@
 }
 
 .hero-copy { position: relative; z-index: 1; width: min(570px, 60%); }
-.hero-copy h2 { margin: 0 0 16px; font: 700 clamp(28px, 3.4vw, 44px)/1.25 'Poppins', sans-serif; letter-spacing: -.04em; }
+.hero-copy h2 { margin: 0 0 16px; font: 700 clamp(28px, 3.4vw, 44px)/1.25 var(--about-serif); letter-spacing: -.04em; }
 .hero-copy p { max-width: 470px; margin: 0; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.65; font-weight: 500; }
 .dossier-link { position: absolute; right: 8%; bottom: 9%; min-width: 120px; padding: 10px 20px; border-radius: 24px; background: var(--about-rose); color: #fff; text-align: center; text-decoration: none; font-size: 14px; font-weight: 600; transition: transform .2s ease, background .2s ease; }
 .dossier-link:hover { transform: translateY(-2px); background: #7e304d; }

@@ -23,7 +23,7 @@ html {
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Roboto', sans-serif;
     width: 100%;
     min-height: 100vh;
     display: flex;
@@ -91,7 +91,7 @@ main {
             gap: 50px;
 
             & .btn-recurs {
-                font-family: 'Poppins', sans-serif;
+                font-family: 'Roboto', sans-serif;
                 font-size: 14px;
                 font-weight: 500;
                 color: var(--c5);
@@ -240,7 +240,7 @@ main {
                 border: 8px solid var(--c1);
                 border-radius: 20px;
                 box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-                font-family: 'Raleway', sans-serif;
+    font-family: 'Roboto', sans-serif;
                 display: flex;
                 flex-direction: column;
                 gap: 20px;
@@ -570,7 +570,7 @@ main {
                 }
 
                 & button {
-                    font-family: 'Poppins', sans-serif;
+                    font-family: 'Roboto', sans-serif;
                     font-size: 18px;
                     padding: 12px 20px;
                     border-radius: 15px;

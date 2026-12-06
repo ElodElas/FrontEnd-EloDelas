@@ -116,7 +116,7 @@ body.modalAberto {
     border-radius: 22px;
     background: #903963;
     color: white;
-    font: 600 13px Poppins, sans-serif;
+    font: 600 13px Roboto, sans-serif;
     cursor: pointer;
     transition: .2s;
 }
@@ -165,7 +165,7 @@ body.modalAberto {
     outline: 0;
     background: transparent;
     color: #3B0B3B;
-    font: 13px Poppins,sans-serif;
+    font: 13px Roboto,sans-serif;
 }
 
 
@@ -209,7 +209,7 @@ body.modalAberto {
     border-radius: 18px;
     background: #FFF5FA;
     color: #903963;
-    font: 500 12px Poppins, sans-serif;
+    font: 500 12px Roboto, sans-serif;
     cursor: pointer;
     transition: background .2s ease, color .2s ease, border-color .2s ease;
 }
@@ -327,7 +327,7 @@ body.modalAberto {
     border: 0;
     background: transparent;
     color: #87647C;
-    font: 500 13px Poppins,sans-serif;
+    font: 500 13px Roboto,sans-serif;
     cursor: pointer;
 }
 
@@ -381,7 +381,7 @@ body.modalAberto {
     border: 1px solid #E8D4E1;
     border-radius: 20px;
     outline-color: #B66B94;
-    font: 13px Poppins,sans-serif;
+    font: 13px Roboto,sans-serif;
 }
 
 .formComentario button {
@@ -417,7 +417,7 @@ body.modalAberto {
     outline-color: #B66B94;
     background: white;
     color: #3B0B3B;
-    font: 13px Poppins,sans-serif;
+    font: 13px Roboto,sans-serif;
     resize: vertical;
 }
 
@@ -880,7 +880,7 @@ body.modalAberto {
     outline: none;
     background: #FFFCFE;
     color: #3B0B3B;
-    font: 13px Poppins,sans-serif;
+    font: 13px Roboto,sans-serif;
     transition: border-color .2s;
 }
 
