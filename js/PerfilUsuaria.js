@@ -1,4 +1,5 @@
 (() => {
+    const PROFESSION_WITHHELD = 'Prefiro n\u00e3o informar';
     const form = document.querySelector('#formPerfil');
     const editButton = document.querySelector('[data-edit-profile]');
     const profileInputs = [...document.querySelectorAll('.camposIdentificacao input')];
@@ -12,7 +13,7 @@
     let profilePreferences = window.EloAuth?.getProfile() || {};
 
     try {
-        professionPrivacy.checked = profilePreferences.hideProfession === true;
+        professionPrivacy.checked = profilePreferences.hideProfession === true || profilePreferences.profession === PROFESSION_WITHHELD;
         if (profilePreferences.name) profileInputs[0].value = profilePreferences.name;
         if (profilePreferences.email) profileInputs[1].value = profilePreferences.email;
         if (profilePreferences.phone) profileInputs[2].value = profilePreferences.phone;
@@ -44,7 +45,7 @@
         const sidebarName = document.querySelector('.usuario .dadosUsuario strong');
         const sidebarProfession = document.querySelector('.usuario .dadosUsuario small');
         if (sidebarName) sidebarName.textContent = name || 'Visitante';
-        if (sidebarProfession) sidebarProfession.textContent = profilePreferences.profession || '';
+        if (sidebarProfession) sidebarProfession.textContent = profilePreferences.profession === PROFESSION_WITHHELD ? '' : (profilePreferences.profession || '');
         const sidebarAvatar = document.querySelector('.usuario .avatar');
         if (sidebarAvatar) {
             if (profilePreferences.profilePhoto) sidebarAvatar.innerHTML = `<img src="${profilePreferences.profilePhoto}" alt="">`;
@@ -189,6 +190,7 @@
     };
 
     document.querySelector('[data-open-posts]').addEventListener('click', openPostsModal);
+    document.querySelector('[data-logout-profile]').addEventListener('click', () => window.EloAuth.endSession());
 
     const setEditing = (editing) => {
         isEditing = editing;
@@ -205,6 +207,10 @@
 
     setEditing(false);
 
+    professionSelect.addEventListener('change', () => {
+        if (professionSelect.value === PROFESSION_WITHHELD) professionPrivacy.checked = true;
+    });
+
     editButton.addEventListener('click', () => {
         const wasEditing = isEditing;
         if (wasEditing) {
@@ -215,7 +221,7 @@
                     phone: profileInputs[2].value.trim(),
                     city: citySelect.value,
                     profession: professionSelect.value,
-                    hideProfession: professionPrivacy.checked
+                    hideProfession: professionPrivacy.checked || professionSelect.value === PROFESSION_WITHHELD
                 });
                 syncProfileIdentity();
             } catch (error) {

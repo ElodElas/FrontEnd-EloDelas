@@ -25,8 +25,12 @@
                 <li><a href="./DashboardAjuda.html">Recursos</a></li>
             </ul>
             <div class="btns-nav">
-                <button class="btn-nav singup-btn" onclick="window.location.href='./PagCadastro.html'">Cadastre-se</button>
-                <button class="btn-nav login-btn" onclick="window.location.href='./PagLogin.html'">Login</button>
+                <button class="btn-nav singup-btn" data-auth-guest onclick="window.location.href='./PagCadastro.html'">Cadastre-se</button>
+                <button class="btn-nav login-btn" data-auth-guest onclick="window.location.href='./PagLogin.html'">Login</button>
+                <a class="account-nav btn-nav" data-account-nav href="./PerfilUsuaria.html" aria-label="Abrir meu perfil" hidden>
+                    <span class="account-avatar" data-account-avatar aria-hidden="true">?</span>
+                    <span class="account-name" data-account-name></span>
+                </a>
             </div>
         </nav>
         <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>

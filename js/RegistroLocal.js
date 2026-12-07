@@ -127,7 +127,7 @@
                 phone: fields.telefone.value,
                 profession,
                 password: fields.senha.value,
-                hideProfession: false,
+                hideProfession: profession === 'Prefiro n\u00e3o informar',
                 termsAcceptedAt: new Date().toISOString()
             }, true);
             window.EloAuth.startSession(profile);

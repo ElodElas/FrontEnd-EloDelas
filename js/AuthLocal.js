@@ -46,6 +46,11 @@
         return Boolean(profile?.id && sessionStorage.getItem(SESSION_KEY) === profile.id);
     };
 
+    const endSession = () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        window.location.replace('index.html');
+    };
+
     const safeReturnTarget = (candidate) => {
         if (!candidate) return '';
         try {
@@ -80,7 +85,30 @@
     const applyProfileToPage = (profile) => {
         if (!profile) return;
         const name = profile.name || 'Usuária';
-        const profession = profile.profession || '';
+        const profession = profile.profession === 'Prefiro n\u00e3o informar' ? '' : (profile.profession || '');
+        const signedIn = hasSession();
+
+        document.querySelectorAll('[data-auth-guest]').forEach((element) => {
+            element.hidden = signedIn;
+        });
+        document.querySelectorAll('[data-account-nav]').forEach((element) => {
+            element.hidden = !signedIn;
+            if (!signedIn) return;
+            element.setAttribute('aria-label', `Abrir perfil de ${name}`);
+            const avatar = element.querySelector('[data-account-avatar]');
+            if (avatar) {
+                if (profile.profilePhoto) {
+                    const image = document.createElement('img');
+                    image.src = profile.profilePhoto;
+                    image.alt = '';
+                    avatar.replaceChildren(image);
+                } else {
+                    avatar.textContent = name.charAt(0).toUpperCase();
+                }
+            }
+            const accountName = element.querySelector('[data-account-name]');
+            if (accountName) accountName.textContent = name.split(/\s+/)[0];
+        });
 
         document.querySelectorAll('.saudacaoUsuario h1, .saudacaoComunidade h1, .saudacaoProtecao h1, .cabecalhoPerfil h1').forEach((heading) => {
             const decoration = heading.querySelector('span');
@@ -107,7 +135,7 @@
         });
     };
 
-    const auth = { PROFILE_KEY, SESSION_KEY, getProfile, saveProfile, startSession, hasSession, safeReturnTarget, getReturnTarget, redirectAfterAccess, redirectToSignup };
+    const auth = { PROFILE_KEY, SESSION_KEY, getProfile, saveProfile, startSession, hasSession, endSession, safeReturnTarget, getReturnTarget, redirectAfterAccess, redirectToSignup };
     window.EloAuth = auth;
 
     const currentPage = window.location.pathname.split('/').pop();

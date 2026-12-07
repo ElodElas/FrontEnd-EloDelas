@@ -4,6 +4,7 @@
     "use strict";
 
     const STORAGE_KEY = "eloComunidade_estado_v1";
+    const PROFESSION_WITHHELD = "Prefiro n\u00e3o informar";
     const root = document.getElementById("modalRoot");
 
     if (!root) {
@@ -15,7 +16,7 @@
     const currentUser = {
         id: savedProfile.id || "local-user",
         name: savedProfile.name || "Usuária",
-        profession: savedProfile.profession || "",
+        profession: savedProfile.profession === PROFESSION_WITHHELD ? "" : (savedProfile.profession || ""),
         initial: (savedProfile.name || "Usuária").charAt(0).toUpperCase()
     };
 
@@ -490,7 +491,11 @@
             ? "Participante anônima"
             : isOwnPost ? currentUser.name : post.author;
 
-        const hideOwnProfession = isOwnPost && getProfilePreferences().hideProfession === true;
+        const profilePreferences = getProfilePreferences();
+        const hideOwnProfession = isOwnPost && (
+            profilePreferences.hideProfession === true ||
+            profilePreferences.profession === PROFESSION_WITHHELD
+        );
         const profession =
             !post.anonymous &&
             !hideOwnProfession &&
@@ -822,7 +827,9 @@
                     ownerId: currentUser.id,
                     author: anon ? "Participante anônima" : currentUser.name,
                     profession: anon ? "" : currentUser.profession,
-                    showProfession: !anon && getProfilePreferences().hideProfession !== true,
+                    showProfession: !anon &&
+                        getProfilePreferences().hideProfession !== true &&
+                        getProfilePreferences().profession !== PROFESSION_WITHHELD,
                     anonymous: anon,
                     title: String(data.get("title")).trim(),
                     text: String(data.get("text")).trim(),
