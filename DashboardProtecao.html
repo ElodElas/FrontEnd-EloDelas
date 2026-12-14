@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="css/DashboardBase.css">
     <link rel="stylesheet" href="css/DashboardProtecao.css">
     <link rel="stylesheet" href="css/DashboardProtecaoModais.css">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css">
+    <link rel="stylesheet" href="css/MapaProtecao.css">
     <link rel="stylesheet" href="css/DashboardMenu.css">
     <link rel="stylesheet" href="css/DashboardMotion.css">
     <link rel="stylesheet" href="css/AuthLocal.css">
@@ -20,11 +22,14 @@
 <main class="dashboardProtecao">
     <div class="mobileDashboardHeader"><a href="index.html" aria-label="Elo d'Elas - início"><img src="img/LogoNegativa.png" alt="Elo d'Elas"></a><button class="dashboardMenuToggle" type="button" aria-label="Abrir navegação" aria-expanded="false"><span></span><span></span><span></span></button></div>
     <button class="dashboardMenuBackdrop" type="button" aria-label="Fechar navegação" hidden></button>
-    <aside class="barraLateral">
-        <a class="marca" href="PagLogin.html" aria-label="Elo d'Elas - início">
-            <img src="img/LogoNegativa.png" alt="Elo d'Elas">
-        </a>
-        <nav class="navegacao" aria-label="Navegação principal">
+    <aside class="barraLateral" id="barraNavegacaoPrincipal">
+        <div class="cabecalhoNavegacao">
+            <a class="marca" href="PagLogin.html" aria-label="Elo d'Elas - início"><img src="img/LogoNegativa.png" alt="Elo d'Elas"></a>
+            <button class="toggleNavegacaoPrincipal" id="alternarNavegacaoPrincipal" type="button" aria-expanded="true" aria-controls="barraNavegacaoPrincipal" aria-label="Recolher navegação" title="Recolher navegação">
+                <i class="fa-solid fa-xmark iconeRecolherNavegacao" aria-hidden="true"></i>
+            </button>
+        </div>
+        <nav class="navegacao" id="navegacaoPrincipal" aria-label="Navegação principal">
             <a href="index.html" class="itemNavegacao"><i class="fa-solid fa-house"></i><span>Início</span></a>
             <a href="DashboardAjuda.html" class="itemNavegacao"><i class="fa-regular fa-clipboard"></i><span>Ajuda Rápida</span></a>
             <a href="DashboardOportunidade.html" class="itemNavegacao"><i class="fa-solid fa-medal"></i><span>Oportunidades de Crescimento</span></a>
@@ -64,55 +69,33 @@
             <img class="florBanner florBannerDireita" src="img/DashProtecao/FlorBannerProtecao.png" alt="" aria-hidden="true">
         </section>
 
-        <section class="painelMapa" aria-labelledby="tituloMapa">
-            <div class="cabecalhoMapa">
-                <h2 id="tituloMapa"><i class="fa-regular fa-heart"></i> Encontre Apoio Perto</h2>
-                <label class="seletorRegiao">
-                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                    <span class="visualmenteOculto">Selecione uma região</span>
-                    <select name="regiao" aria-label="Selecione uma região">
-                        <option>São Paulo, SP</option>
-                        <option>Rio de Janeiro, RJ</option>
-                        <option selected>Belo Horizonte, MG</option>
-                        <option>Brasília, DF</option>
-                    </select>
-                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                </label>
-            </div>
-
-            <div class="filtrosMapa" role="group" aria-label="Filtrar locais por categoria">
-                <button type="button" class="filtroMapa ativo"><i class="fa-solid fa-layer-group"></i> Todos</button>
-                <button type="button" class="filtroMapa"><i class="fa-solid fa-shield-halved"></i> Polícia</button>
-                <button type="button" class="filtroMapa"><i class="fa-solid fa-house"></i> Acolhimento</button>
-                <button type="button" class="filtroMapa"><i class="fa-solid fa-scale-balanced"></i> Jurídico</button>
-                <button type="button" class="filtroMapa"><i class="fa-solid fa-kit-medical"></i> Saúde</button>
-                <button type="button" class="filtroMapa"><i class="fa-solid fa-hands-helping"></i> Assistência Social</button>
-            </div>
-
-            <div class="mapa" aria-label="Mapa de serviços de apoio em Belo Horizonte">
-                <iframe id="mapaCidades" title="Mapa de Belo Horizonte" src="https://www.openstreetmap.org/export/embed.html?bbox=-44.10%2C-20.02%2C-43.82%2C-19.78&amp;layer=mapnik" loading="lazy"></iframe>
-                <span class="marcadorMapa marcadorUm" aria-label="Serviço de apoio"><i class="fa-solid fa-location-dot"></i></span>
-                <span class="marcadorMapa marcadorDois" aria-label="Serviço de apoio"><i class="fa-solid fa-location-dot"></i></span>
-                <span class="marcadorMapa marcadorTres" aria-label="Serviço de apoio"><i class="fa-solid fa-location-dot"></i></span>
-                <span class="marcadorMapa marcadorQuatro" aria-label="Serviço de apoio"><i class="fa-solid fa-location-dot"></i></span>
-                <span class="marcadorMapa marcadorCinco" aria-label="Serviço de apoio"><i class="fa-solid fa-location-dot"></i></span>
-                <span class="legendaMapa"><i class="fa-solid fa-location-dot"></i> Locais de apoio próximos</span>
-            </div>
-
-            <form class="buscaMapa" action="#mapa" method="get">
-                <label class="botaoRegiao" for="buscaLocal"><i class="fa-solid fa-location-crosshairs"></i> Pesquise uma região</label>
-                <div class="campoBusca">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                    <input id="buscaLocal" type="search" name="local" placeholder="Buscar cidade, bairro ou endereço...">
-                    <button class="botaoBuscar" type="submit" aria-label="Buscar localização"><i class="fa-solid fa-arrow-right"></i></button>
+        <section class="painelMapa mapaProtecao" aria-labelledby="tituloMapa">
+            <header class="topoMapaElas"><div><span class="seloMapa">ELO D’ELAS · MAPA DE PROTEÇÃO</span><h2 id="tituloMapa">Encontre apoio e trace seu caminho</h2></div><div class="alternadorVisualizacao" role="group" aria-label="Modo de visualização"><button type="button" class="ativo" data-modo-mapa="2d">2D</button><button type="button" data-modo-mapa="3d">3D</button></div></header>
+            <div class="mapaExperiencia">
+                <aside class="painelMapaLateral" aria-label="Pesquisa, filtros e destinos">
+                    <form class="buscaMapa" id="formBuscaLugar" autocomplete="off"><label for="buscaLocal">Pesquisar lugar ou endereço</label><div class="campoBusca"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="buscaLocal" type="search" placeholder="Hospital América Mauá" aria-controls="resultadosBuscaLugar"><button class="botaoBuscar" type="submit" aria-label="Pesquisar"><i class="fa-solid fa-arrow-right"></i></button></div><div id="resultadosBuscaLugar" class="resultadosBuscaLugar" role="listbox" hidden></div></form>
+                    <button type="button" class="botaoMinhaLocalizacao" id="usarLocalizacao"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Buscar perto de mim</button>
+                    <button type="button" class="botaoOrigemManual" id="definirOrigemMapa"><i class="fa-solid fa-route" aria-hidden="true"></i> Marcar início no mapa</button>
+                    <div class="raioBuscaElas"><label for="raioBusca">Área da busca</label><select id="raioBusca"><option value="8000">8 km</option><option value="15000">15 km</option><option value="25000">25 km</option></select></div>
+                    <section class="filtrosElas"><div class="tituloSecaoMapa"><h3>Serviços</h3><div><button type="button" id="selecionarTodosFiltros">Todos</button><button type="button" id="limparFiltros">Limpar</button></div></div><div id="filtrosMapa" class="listaFiltrosMapa" aria-label="Filtrar categorias"></div></section>
+                    <p class="buscaMapaStatus" id="statusMapa" role="status" aria-live="polite">Pesquise um lugar ou busque perto de você. Arraste o mapa para explorar.</p>
+                    <section class="listaLocais" aria-label="Locais encontrados"><h3><span id="tituloListaLocais">Locais próximos</span><span id="contagemLocais">0</span></h3><div id="listaEstabelecimentos" class="listaEstabelecimentos"><p class="listaVazia">Os locais aparecerão aqui depois da busca.</p></div></section>
+                    <section class="detalheDestino" id="detalheDestino" hidden aria-live="polite"></section>
+                </aside>
+                <div class="areaMapaElas"><div class="mapa" id="mapaNavegacao" role="application" aria-label="Mapa interativo 2D e 3D"></div><button type="button" id="buscarAreaMapa" class="buscarAreaMapa" hidden>Buscar nesta área</button>
+                    <div class="acoesFlutuantesMapa"><button type="button" id="centralizarMapa" aria-label="Centralizar mapa"><i class="fa-solid fa-crosshairs"></i></button><button type="button" id="orientacaoMapa" aria-label="Orientação norte"><i class="fa-solid fa-compass"></i></button></div>
+                    <div class="painelPercurso" id="painelPercurso" hidden><div class="resumoPercurso"><strong id="resumoDistancia">—</strong><span id="resumoDuracao">—</span><small id="resumoProgresso"></small></div><div class="controlesPercurso"><label class="velocidadeSimulacao" for="velocidadeSimulacao"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><select id="velocidadeSimulacao" aria-label="Velocidade da simulação"><option value="0.5" selected>0,5×</option><option value="1">1×</option><option value="2">2×</option></select></label><button type="button" id="iniciarSimulacao"><i class="fa-solid fa-play"></i> Simular</button><button type="button" id="pausarSimulacao" hidden><i class="fa-solid fa-pause"></i> Pausar</button><button type="button" id="reiniciarSimulacao" hidden aria-label="Reiniciar simulação"><i class="fa-solid fa-rotate-left"></i></button><button type="button" id="pararPercurso"><i class="fa-solid fa-xmark"></i> Encerrar</button><button type="button" id="navegarGps"><i class="fa-solid fa-location-arrow"></i> Navegar com GPS</button><button type="button" id="pararGps" hidden>Parar GPS</button></div></div>
                 </div>
-            </form>
+            </div>
+            <p class="notaConfiabilidadeMapa">Os dados podem estar incompletos ou desatualizados; a cobertura depende do OpenStreetMap. Um local no mapa não garante atendimento especializado. Abrigos sigilosos não são exibidos. Confirme os serviços antes de se deslocar. Ao calcular uma rota, as coordenadas de origem e destino são enviadas ao serviço externo de roteamento.</p>
+            <nav class="fontesOficiaisMapa" aria-label="Fontes oficiais"><a href="https://www.gov.br/mds/pt-br/cadunico/consulta-cidadao/atendimento-mops" target="_blank" rel="noopener noreferrer">MOPS</a><a href="https://dadosabertos.saude.gov.br/dataset/cnes-cadastro-nacional-de-estabelecimentos-de-saude" target="_blank" rel="noopener noreferrer">CNES</a><a href="https://www.gov.br/mulheres/pt-br/ligue180" target="_blank" rel="noopener noreferrer">Rede de Atendimento à Mulher</a><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Corrigir dados do mapa</a></nav>
+            <nav class="telefonesEmergencia" aria-label="Canais de emergência"><a href="tel:190"><strong>190</strong><span>Polícia Militar</span></a><a href="tel:180"><strong>180</strong><span>Ligue 180</span></a><a href="tel:192"><strong>192</strong><span>SAMU</span></a></nav>
         </section>
-        <p class="notaMapa">Os locais exibidos são ilustrativos. Em caso de emergência, procure os canais oficiais de atendimento.</p>
     </section>
 </main>
 <div id="modalRootProtecao"></div>
 <script src="js/AuthLocal.js" defer></script>
+<script type="module" src="js/MapaProtecao.js"></script>
 <script src="js/DashboardProtecao.js" defer></script>
 <script src="js/DashboardMenu.js" defer></script>
 <script src="js/DashboardMotion.js" defer></script>
