@@ -25,8 +25,12 @@ for (const url of [
     const el = id => document.getElementById(id);
     const api = {
         geocode: "https://nominatim.openstreetmap.org/search",
-        overpass: ["https://overpass-api.de/api/interpreter", "https://ovp.dresel.systems/api-sa/interpreter"],
-        routes: { car: "routed-car", foot: "routed-foot", bike: "routed-bike" }
+        overpass: ["https://ovp.dresel.systems/api-sa/interpreter", "https://overpass-api.de/api/interpreter"],
+        routes: {
+            car: ["https://routing.openstreetmap.de/routed-car", "https://router.project-osrm.org"],
+            foot: ["https://routing.openstreetmap.de/routed-foot"],
+            bike: ["https://routing.openstreetmap.de/routed-bike"]
+        }
     };
     const categories = [
         { id: "delegacia", label: "Delegacias", icon: "DE", color: "#963F6D", match: ["delegacia", "police"] },
@@ -45,7 +49,7 @@ for (const url of [
     ];
     const categoryById = Object.fromEntries(categories.map(category => [category.id, category]));
     const state = {
-        searchResults: [], searchCenter: null, places: [], placesPromise: null, placesLoaded: false,
+        searchResults: [], searchCenter: null, places: [], placesPromise: null, placesLoaded: false, searchRadiusUsed: null,
         selected: null, origin: null, selectedFilters: new Set(), cache: new Map(), searchCache: new Map(),
         lastGeocodeAt: 0, searchRequestNo: 0, lastRouteAt: 0, routeQueue: Promise.resolve(), routeToken: 0, requestNo: 0, route: null, routeMode: "car",
         simulationFrame: 0, simulationStart: 0, simulationElapsed: 0, simulationDuration: 45000, simulationSpeed: 0.5,
@@ -197,7 +201,11 @@ for (const url of [
             const summary = state.selectedFilters.size
                 ? `${filtered.length} local(is) visível(is) para as categorias selecionadas; ${state.places.length} encontrado(s) na área.`
                 : `${state.places.length} local(is) encontrado(s) na área. Selecione categorias para exibir marcadores.`;
-            setStatus(summary, "sucesso");
+            const requestedRadius = Number(el("raioBusca").value);
+            const partialNotice = state.searchRadiusUsed && state.searchRadiusUsed < requestedRadius
+                ? ` A consulta completa demorou; estes resultados cobrem os primeiros ${state.searchRadiusUsed / 1000} km.`
+                : "";
+            setStatus(`${summary}${partialNotice}`, "sucesso");
         }
         const list = el("listaEstabelecimentos"); list.replaceChildren();
         if (!filtered.length) {
@@ -223,7 +231,7 @@ for (const url of [
         if (["checkpoint", "community_police", "traffic_police", "patrol"].includes(normalize(tags.police)) || /\b(ppm|posto policial|posto da pm|posto de policiamento|base policial|base da pm|base comunitaria da policia|base comunitaria de seguranca)\b/.test(name)) return ["posto_policial", "Posto policial (identificado pelos dados OSM)"];
         if (/\b(delegacia|distrito policial|police station)\b/.test(name)) return ["delegacia", "Delegacia (identificada pelo nome OSM)"];
         if (tags.amenity === "police" || tags.police) return ["unidade_policial", "Unidade policial (subtipo não informado no OSM)"];
-        if (/\b(upa|pronto atendimento)\b/.test(name)) return ["upa", "UPA / pronto atendimento (pelo nome)"];
+        if (/\b(upa|pronto atendimento)\b/.test(name) || tags.healthcare === "urgent_care") return ["upa", "UPA / pronto atendimento"];
         if (/\b(ubs|unidade basica|posto de saude)\b/.test(name) || tags.amenity === "health_post") return ["ubs", "UBS / posto de saúde"];
         if (tags.amenity === "hospital" || tags.healthcare === "hospital" || has("hospital")) return ["hospital", "Hospital"];
         if (tags.amenity === "clinic" || tags.amenity === "doctors" || ["clinic", "doctor", "health_post"].includes(tags.healthcare)) return ["saude", "Centro de saúde"];
@@ -241,7 +249,12 @@ for (const url of [
         const offset = point.osmType === "way" ? 2400000000 : 3600000000;
         const area = usesArea ? `area(${point.osmId + offset})->.regiao;` : "";
         const scope = usesArea ? "(area.regiao)" : `(around:${radius},${point.lat},${point.lon})`;
-        return `[out:json][timeout:45];${area}(nwr${scope}[amenity~"^(police|hospital|clinic|doctors|health_post|social_facility|courthouse)$"];nwr${scope}[healthcare];nwr${scope}[police];nwr${scope}[office="government"];nwr${scope}[name~"(CRAS|CREAS|CRAM|DEAM|DDM|UPA|UBS|Casa da Mulher|Delegacia|Defensoria|Promotoria|Juizado|Centro de Refer.ncia|Hospital|PPM|Posto Policial|Posto da PM|Base Policial|Base Comunit.ria|Policiamento Comunit.rio)",i];);out center tags;`;
+        const clauses = [
+            `nwr${scope}[amenity~"^(police|hospital|clinic|doctors|health_post|social_facility|courthouse)$"];`,
+            `nwr${scope}[healthcare~"^(hospital|clinic|doctor|health_post|urgent_care|centre)$"];`,
+            `nwr${scope}[police];`
+        ];
+        return `[out:json][timeout:18];${area}(${clauses.join("")});out center tags;`;
     }
 
     function convertPlaces(elements, point) {
@@ -269,6 +282,7 @@ for (const url of [
     async function findPlaces(point) {
         state.searchCenter = point;
         state.placesLoaded = false;
+        state.searchRadiusUsed = null;
         state.requestNo += 1;
         const request = state.requestNo;
         const radius = Number(el("raioBusca").value);
@@ -278,28 +292,44 @@ for (const url of [
         setStatus("Buscando locais da região…");
         const cacheKey = point.boundary ? `area:${point.osmType}:${point.osmId}` : `${point.lat.toFixed(3)}:${point.lon.toFixed(3)}:${radius}`;
         try {
-            let elements = state.cache.get(cacheKey);
+            const cached = state.cache.get(cacheKey);
+            let elements = Array.isArray(cached) ? cached : cached?.elements;
+            let radiusUsed = Array.isArray(cached) ? radius : cached?.radiusUsed;
             if (!elements) {
                 let data = null, lastError = null;
-                for (const endpoint of api.overpass) {
-                    try {
-                        const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", Accept: "application/json" }, body: new URLSearchParams({ data: overpassQuery(point, radius) }), signal: AbortSignal.timeout(50000) });
-                        if (!response.ok) throw new Error(`Overpass ${response.status}`);
-                        data = await response.json(); break;
-                    } catch (error) { lastError = error; }
+                const searchRadii = point.boundary || radius <= 8000 ? [radius] : [...new Set([radius, 8000])];
+                for (const searchRadius of searchRadii) {
+                    for (const endpoint of api.overpass) {
+                        try {
+                            const endpointTimeout = endpoint.includes("overpass-api.de") ? 6000 : 21000;
+                            const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", Accept: "application/json" }, body: new URLSearchParams({ data: overpassQuery(point, searchRadius) }), signal: AbortSignal.timeout(endpointTimeout) });
+                            if (!response.ok) throw new Error(`Overpass respondeu HTTP ${response.status}`);
+                            const result = await response.json();
+                            if (result.remark) throw new Error(result.remark);
+                            data = result;
+                            radiusUsed = searchRadius;
+                            break;
+                        } catch (error) {
+                            lastError = error;
+                            console.warn(`Consulta Overpass em ${searchRadius / 1000} km falhou; tentando contingência.`, endpoint, error);
+                        }
+                    }
+                    if (data) break;
                 }
-                if (!data) throw lastError || new Error("Overpass indisponível");
+                if (!data) throw lastError || new Error("Nenhuma instância Overpass respondeu");
                 elements = data.elements || [];
-                state.cache.set(cacheKey, elements);
+                state.cache.set(cacheKey, { elements, radiusUsed });
             }
             if (request !== state.requestNo) return;
+            state.searchRadiusUsed = radiusUsed || radius;
             state.places = convertPlaces(elements, point);
             state.placesLoaded = true;
             renderPlaces();
-        } catch (_) {
+        } catch (error) {
             if (request !== state.requestNo) return;
+            console.error("Falha ao buscar estabelecimentos no Overpass:", error);
             state.places = []; renderPlaces();
-            setStatus("A busca de locais falhou agora. Tente de novo ou amplie a área; isso não significa que não existam serviços.", "erro");
+            setStatus(`A busca falhou: ${error.message || "serviço temporariamente indisponível"}. Não foi possível verificar os serviços nesta área.`, "erro");
         }
     }
 
@@ -328,7 +358,7 @@ for (const url of [
         } else state.gpsMarker.setLngLat([point.lon, point.lat]);
     }
 
-    function selectPlace(place) {
+    function selectPlace(place, { openPopup = true } = {}) {
         if (!place) return;
         state.selected = place;
         if (!state.destinationMarker) {
@@ -351,14 +381,22 @@ for (const url of [
         renderPlaces();
         map.flyTo({ center: [place.lon, place.lat], zoom: Math.max(map.getZoom(), 15), pitch: state.view3d ? 58 : 0, duration: 850 });
         state.popup?.remove();
-        state.popup = new maplibregl.Popup({ closeButton: true, offset: 24, className: "popupMapaElas" }).setLngLat([place.lon, place.lat]).setDOMContent(popupNode(place)).addTo(map);
+        state.popup = null;
+        if (openPopup) state.popup = new maplibregl.Popup({ closeButton: true, offset: 24, className: "popupMapaElas" }).setLngLat([place.lon, place.lat]).setDOMContent(popupNode(place)).addTo(map);
     }
 
     function popupNode(place) {
         const content = document.createElement("div");
         const heading = document.createElement("strong"); heading.textContent = place.name;
         const kind = document.createElement("p"); kind.textContent = place.categoryLabel;
-        const button = document.createElement("button"); button.type = "button"; button.textContent = "Ver detalhes e rota"; button.addEventListener("click", () => selectPlace(place));
+        const button = document.createElement("button"); button.type = "button"; button.textContent = "Ver detalhes e rota";
+        button.addEventListener("click", event => {
+            event.preventDefault();
+            event.stopPropagation();
+            selectPlace(place, { openPopup: false });
+            if (state.origin) calculateRoute(place, state.routeMode);
+            else requestRouteFromCurrentLocation(place, state.routeMode);
+        });
         content.append(heading, kind, button); return content;
     }
 
@@ -368,18 +406,31 @@ for (const url of [
         const routeToken = ++state.routeToken;
         state.routeMode = mode; state.selected = place; state.route = null; state.simulationElapsed = 0;
         el("painelPercurso").hidden = false; setStatus(`Calculando rota ${mode === "foot" ? "a pé" : mode === "bike" ? "de bicicleta" : "de carro"}…`);
-        const url = `https://routing.openstreetmap.de/${api.routes[mode]}/route/v1/driving/${from.lon},${from.lat};${place.lon},${place.lat}?overview=full&geometries=geojson`;
+        const urls = (api.routes[mode] || api.routes.car).map(server =>
+            `${server}/route/v1/driving/${from.lon},${from.lat};${place.lon},${place.lat}?overview=full&geometries=geojson`
+        );
         try {
             const request = state.routeQueue.then(async () => {
                 const wait = Math.max(0, 1100 - (Date.now() - state.lastRouteAt));
                 if (wait) await new Promise(resolve => setTimeout(resolve, wait));
                 state.lastRouteAt = Date.now();
-                return fetch(url, { signal: AbortSignal.timeout(25000) });
+                let lastError;
+                for (const url of urls) {
+                    try {
+                        const response = await fetch(url, { signal: AbortSignal.timeout(25000) });
+                        if (!response.ok) throw new Error(`Roteador respondeu HTTP ${response.status}`);
+                        const data = await response.json();
+                        if (data.code && data.code !== "Ok") throw new Error(data.message || `Roteador: ${data.code}`);
+                        return data;
+                    } catch (error) {
+                        lastError = error;
+                        console.warn("Servidor de rota indisponível; tentando a próxima opção.", error);
+                    }
+                }
+                throw lastError || new Error("Nenhum servidor de rota disponível");
             });
             state.routeQueue = request.catch(() => {});
-            const response = await request;
-            if (!response.ok) throw new Error("Roteador indisponível");
-            const data = await response.json(), route = data.routes?.[0];
+            const data = await request, route = data.routes?.[0];
             if (!route?.geometry?.coordinates?.length) throw new Error("Rota ausente");
             if (routeToken !== state.routeToken) return;
             const coords = route.geometry.coordinates;
@@ -394,7 +445,13 @@ for (const url of [
             el("resumoProgresso").textContent = `${from.label || "Origem"} → ${place.name} · rota pelas ruas`;
             el("iniciarSimulacao").hidden = false; el("pausarSimulacao").hidden = true; el("reiniciarSimulacao").hidden = true;
             setStatus("Rota pronta. Você pode simular o percurso ou iniciar a navegação por GPS.", "sucesso");
-        } catch (_) { if (routeToken === state.routeToken) { el("painelPercurso").hidden = true; setStatus("Não foi possível calcular a rota neste momento. Tente novamente ou abra o destino no Google Maps.", "erro"); } }
+        } catch (error) {
+            console.error("Falha ao calcular a rota:", error);
+            if (routeToken === state.routeToken) {
+                el("painelPercurso").hidden = true;
+                setStatus("Os serviços de rota estão indisponíveis agora. Tente novamente ou abra o destino no Google Maps.", "erro");
+            }
+        }
     }
 
     function formatDuration(seconds) {
@@ -548,10 +605,11 @@ for (const url of [
             state.searchResults = results;
             renderSearchResults(results);
             setStatus(results.length ? `${results.length} resultado(s). Escolha o local correto na lista.` : "Nenhum local encontrado para essa pesquisa.", results.length ? "sucesso" : "erro");
-        } catch (_) {
+        } catch (error) {
             if (requestNo !== state.searchRequestNo) return;
+            console.error("Falha ao pesquisar estabelecimento no Nominatim:", error);
             renderSearchResults([]);
-            setStatus("A pesquisa falhou. Verifique sua conexão e tente novamente.", "erro");
+            setStatus(`A pesquisa falhou: ${error.message || "serviço temporariamente indisponível"}. Verifique a conexão e tente novamente.`, "erro");
         }
     }
 
