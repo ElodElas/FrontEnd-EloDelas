@@ -182,6 +182,26 @@ body.modalAberto {
     gap: 17px;
 }
 
+.forumAlertaEmergencia {
+    padding: 20px;
+    border: 1px solid #E7B8CB;
+    border-left: 5px solid #A52E54;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #FFF1F5, #F9E8F1);
+    box-shadow: 0 5px 18px rgba(100, 28, 62, .1);
+}
+.forumAlertaEmergencia.encerrado { border-left-color: #8B7A86; background: #F7F3F6; box-shadow: none; }
+.forumAlertaCabecalho { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.forumAlertaSelo { color: #903963; font-size: 10px; font-weight: 800; letter-spacing: .7px; }
+.forumAlertaStatus { padding: 4px 10px; border-radius: 14px; background: #FCE1E8; color: #8A234A; font-size: 11px; font-weight: 700; }
+.forumAlertaEmergencia.encerrado .forumAlertaStatus { background: #E9E4E8; color: #665B63; }
+.forumAlertaEmergencia h3 { margin: 12px 0 7px; color: #53152F; font-size: 17px; }
+.forumAlertaEmergencia p { margin: 0 0 8px; color: #60485A; font-size: 13px; line-height: 1.6; }
+.forumAlertaEmergencia small { color: #846F7C; font-size: 11px; }
+.forumAlertaEncerrar { display: block; min-height: 34px; margin-top: 13px; padding: 7px 13px; border: 1px solid #A52E54; border-radius: 18px; background: #fff; color: #8A234A; font: 600 11px Roboto, sans-serif; cursor: pointer; }
+.forumAlertaEncerrar:hover { background: #A52E54; color: #fff; }
+.forumAlertaEncerrar:focus-visible { outline: 3px solid #BFA3E0; outline-offset: 2px; }
+
 .postCard {
     position: relative;
     padding: 21px;

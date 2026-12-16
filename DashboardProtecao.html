@@ -55,7 +55,7 @@
                 <h1>Olá! <span aria-hidden="true">♡</span></h1>
                 <p>Que bom ter você por aqui!</p>
             </div>
-            <a class="botaoEmergencia" href="#canais-oficiais"><i class="fa-solid fa-circle-exclamation"></i> Emergência</a>
+            <button class="botaoEmergencia" id="botaoEmergencia" type="button"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> Emergência</button>
         </header>
 
         <section class="bannerProtecao" aria-labelledby="tituloBannerProtecao">
@@ -123,6 +123,7 @@
     </section>
 </main>
 <div id="modalRootProtecao"></div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 <script src="js/AuthLocal.js" defer></script>
 <script type="module" src="js/MapaProtecao.js?v=20261215-lilac-panel"></script>
 <script src="js/DashboardProtecao.js" defer></script>

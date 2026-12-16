@@ -3,6 +3,7 @@
     const form = document.querySelector('#formPerfil');
     const editButton = document.querySelector('[data-edit-profile]');
     const profileInputs = [...document.querySelectorAll('.camposIdentificacao input')];
+    const contactInputs = [...document.querySelectorAll('.camposContato input')];
     const editableControls = [...form.querySelectorAll('input, select, [data-add-contact]')];
     const message = document.querySelector('.mensagemPerfil');
     const professionPrivacy = document.querySelector('.opcaoPrivacidade input');
@@ -11,12 +12,18 @@
     const modalRoot = document.querySelector('#perfilModalRoot');
     let isEditing = false;
     let profilePreferences = window.EloAuth?.getProfile() || {};
+    const emergencyDraftKey = 'eloDelas_emergencyDraft_v1';
+    const fromEmergencyRegistration = new URLSearchParams(window.location.search).get('cadastroEmergencia') === '1';
 
     try {
         professionPrivacy.checked = profilePreferences.hideProfession === true || profilePreferences.profession === PROFESSION_WITHHELD;
         if (profilePreferences.name) profileInputs[0].value = profilePreferences.name;
         if (profilePreferences.email) profileInputs[1].value = profilePreferences.email;
         if (profilePreferences.phone) profileInputs[2].value = profilePreferences.phone;
+        const trustedContact = profilePreferences.trustedContact || {};
+        contactInputs[0].value = trustedContact.name || '';
+        contactInputs[1].value = trustedContact.phone || '';
+        contactInputs[2].value = trustedContact.email || '';
         if (profilePreferences.city) citySelect.value = profilePreferences.city;
         if (profilePreferences.profession) {
             if (![...professionSelect.options].some((option) => option.value === profilePreferences.profession)) {
@@ -207,6 +214,15 @@
 
     setEditing(false);
 
+    if (fromEmergencyRegistration) {
+        setEditing(true);
+        message.textContent = 'Cadastre o contato de confiança para concluir o alerta de emergência. Ao salvar, você voltará ao fluxo.';
+        window.requestAnimationFrame(() => {
+            document.querySelector('.contatoConfianca').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            contactInputs[0].focus({ preventScroll: true });
+        });
+    }
+
     professionSelect.addEventListener('change', () => {
         if (professionSelect.value === PROFESSION_WITHHELD) professionPrivacy.checked = true;
     });
@@ -267,16 +283,36 @@
 
     document.querySelector('[data-add-contact]').addEventListener('click', () => {
         if (!isEditing) return;
-        const fields = [...document.querySelectorAll('.camposContato input')];
-        if (fields.some((field) => !field.value.trim())) {
-            message.textContent = 'Preencha nome, telefone e e-mail do contato.';
+        const [nomeContato, telefoneContato, emailContato] = contactInputs.map((field) => field.value.trim());
+        if (contactInputs.some((field) => !field.value.trim()) || !contactInputs[2].checkValidity()) {
+            message.textContent = contactInputs[2].value.trim() && !contactInputs[2].checkValidity()
+                ? 'Informe um endereço de e-mail válido para o contato.'
+                : 'Preencha nome, telefone e e-mail do contato.';
             message.style.color = '#9a244a';
-            fields.find((field) => !field.value.trim())?.focus();
+            (contactInputs.find((field) => !field.value.trim()) || contactInputs[2])?.focus();
             return;
         }
-        message.style.color = '#5e8248';
-        message.textContent = `Contato de confiança ${fields[0].value.trim()} adicionado.`;
-        fields.forEach((field) => { field.value = ''; });
+        try {
+            profilePreferences = window.EloAuth.saveProfile({
+                trustedContact: { name: nomeContato, phone: telefoneContato, email: emailContato }
+            });
+            message.style.color = '#5e8248';
+            message.textContent = `Contato de confiança ${nomeContato} salvo neste navegador.`;
+
+            if (fromEmergencyRegistration) {
+                let draft = null;
+                try { draft = JSON.parse(sessionStorage.getItem(emergencyDraftKey) || 'null'); } catch (error) { draft = null; }
+                if (draft?.confirmed && Date.now() - draft.createdAt <= 15 * 60 * 1000) {
+                    window.location.assign('DashboardProtecao.html?retomarEmergencia=1');
+                } else {
+                    sessionStorage.removeItem(emergencyDraftKey);
+                }
+            }
+        } catch (error) {
+            console.error('Não foi possível salvar o contato de confiança.', error);
+            message.style.color = '#9a244a';
+            message.textContent = 'Não foi possível salvar o contato. Verifique o armazenamento do navegador e tente novamente.';
+        }
     });
 
     form.addEventListener('submit', (event) => event.preventDefault());

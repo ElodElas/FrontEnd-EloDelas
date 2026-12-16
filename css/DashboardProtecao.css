@@ -82,9 +82,10 @@
     font-weight: 600;
     transition: background .2s ease;
 }
-.botaoEmergencia { min-height: 56px; padding: 14px 25px; font-size: 18px; box-shadow: 0 4px 12px rgba(144, 57, 99, .24); }
+.botaoEmergencia { min-height: 56px; padding: 14px 25px; border: 0; font: inherit; font-size: 18px; cursor: pointer; box-shadow: 0 4px 12px rgba(144, 57, 99, .24); }
 .botaoEmergencia i { font-size: 19px; }
 .botaoEmergencia:hover, .linkCanais:hover, .botaoRegiao:hover { background: #3B0B3B; }
+.botaoEmergencia:disabled { cursor: not-allowed; opacity: .72; }
 
 .bannerProtecao {
     position: relative;

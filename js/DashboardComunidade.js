@@ -19,6 +19,7 @@
         profession: savedProfile.profession === PROFESSION_WITHHELD ? "" : (savedProfile.profession || ""),
         initial: (savedProfile.name || "Usuária").charAt(0).toUpperCase()
     };
+    const DEMO_ALERTS_STORAGE_KEY = `eloDelas_alertas_demo_v1:${encodeURIComponent(currentUser.id)}`;
 
     const sidebarName = document.querySelector(".usuarioComunidade .dadosUsuarioComunidade strong");
     const sidebarProfession = document.querySelector(".usuarioComunidade .dadosUsuarioComunidade small");
@@ -327,6 +328,7 @@
     let activeOverlay = null;
     let previousFocus = null;
     let imageDraft = "";
+    let forumElapsedTimer = null;
 
 
     function loadState() {
@@ -396,6 +398,77 @@
         }
     }
 
+    function loadDemoEmergencyAlerts() {
+        try {
+            const alerts = JSON.parse(localStorage.getItem(DEMO_ALERTS_STORAGE_KEY) || '[]');
+            return Array.isArray(alerts)
+                ? alerts.filter(alert => alert && String(alert.ownerId) === String(currentUser.id) && alert.id && alert.createdAt)
+                : [];
+        } catch (error) {
+            console.warn('Não foi possível carregar os alertas demonstrativos locais.', error);
+            return [];
+        }
+    }
+
+    function saveDemoEmergencyAlerts(alerts) {
+        localStorage.setItem(DEMO_ALERTS_STORAGE_KEY, JSON.stringify(alerts));
+    }
+
+    function formatElapsedTime(createdAt) {
+        const minutes = Math.max(0, Math.floor((Date.now() - Number(createdAt)) / 60000));
+        if (minutes < 1) return 'há menos de 1 min';
+        if (minutes < 60) return `há ${minutes} min`;
+        const hours = Math.floor(minutes / 60);
+        if (hours < 24) return `há ${hours} h`;
+        const days = Math.floor(hours / 24);
+        return `há ${days} dia${days === 1 ? '' : 's'}`;
+    }
+
+    function updateForumElapsedTime(container) {
+        container.querySelectorAll('[data-alert-created]').forEach(element => {
+            element.textContent = formatElapsedTime(element.dataset.alertCreated);
+        });
+    }
+
+    function renderDemoEmergencyAlerts(searchTerm = '') {
+        const term = searchTerm.toLocaleLowerCase('pt-BR');
+        return loadDemoEmergencyAlerts()
+            .sort((a, b) => Number(b.createdAt) - Number(a.createdAt))
+            .filter(alert => !term || 'alerta de emergência elo delas'.includes(term) || (alert.region || '').toLocaleLowerCase('pt-BR').includes(term))
+            .map(alert => {
+                const ended = alert.status === 'encerrado';
+                const date = new Date(Number(alert.createdAt));
+                const dateText = Number.isNaN(date.getTime())
+                    ? 'Horário indisponível'
+                    : new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(date);
+                return `
+                    <article class="forumAlertaEmergencia${ended ? ' encerrado' : ''}">
+                        <div class="forumAlertaCabecalho">
+                            <span class="forumAlertaSelo"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> ALERTA DE EMERGÊNCIA</span>
+                            <span class="forumAlertaStatus">${ended ? 'Encerrado' : 'Ativo'}</span>
+                        </div>
+                        <h3>Alerta de emergência</h3>
+                        <p>${alert.region ? `Região aproximada: ${escapeHTML(alert.region)}.` : 'Região não informada.'}</p>
+                        <small>Acionado em ${escapeHTML(dateText)} · <span data-alert-created="${Number(alert.createdAt)}">${escapeHTML(formatElapsedTime(alert.createdAt))}</span></small>
+                        ${ended ? '' : `<button type="button" class="forumAlertaEncerrar" data-end-demo-alert="${escapeHTML(alert.id)}">Encerrar alerta</button>`}
+                    </article>`;
+            }).join('');
+    }
+
+    function renderForumItems(searchTerm = '') {
+        const term = searchTerm.trim().toLocaleLowerCase('pt-BR');
+        const demoAlerts = renderDemoEmergencyAlerts(term);
+        const posts = state.posts
+            .filter(post => !term || `${post.title || ''} ${post.text || ''} ${post.anonymous ? 'anônima' : post.author}`
+                .toLocaleLowerCase('pt-BR').includes(term))
+            .map(post => renderPost(post))
+            .join('');
+        return demoAlerts + posts || emptyState(
+            term ? 'Nenhuma publicação encontrada' : 'Ainda não há publicações',
+            term ? 'Tente buscar por outro assunto.' : 'Seja a primeira a compartilhar uma experiência.'
+        );
+    }
+
 
     function escapeHTML(value = "") {
         return String(value).replace(/[&<>"']/g, char => ({
@@ -457,6 +530,8 @@
     }
 
     function closeModal(restore = true) {
+        if (forumElapsedTimer) window.clearInterval(forumElapsedTimer);
+        forumElapsedTimer = null;
         if (activeOverlay) {
             activeOverlay.remove();
         }
@@ -646,13 +721,7 @@
             </div>
 
             <div class="forumLista" id="forumLista">
-                ${state.posts.length
-                    ? state.posts.map(p => renderPost(p)).join("")
-                    : emptyState(
-                        "Ainda não há publicações",
-                        "Seja a primeira a compartilhar uma experiência."
-                    )
-                }
+                ${renderForumItems()}
             </div>
         `;
 
@@ -661,20 +730,29 @@
 
                 const term = e.target.value.toLocaleLowerCase("pt-BR");
 
-                body.querySelector("#forumLista").innerHTML =
-                    state.posts
-                        .filter(p =>
-                            `${p.title} ${p.text} ${p.anonymous ? "anônima" : p.author}`
-                                .toLocaleLowerCase("pt-BR")
-                                .includes(term)
-                        )
-                        .map(p => renderPost(p))
-                        .join("")
-                    || emptyState(
-                        "Nenhuma publicação encontrada",
-                        "Tente buscar por outro assunto."
-                    );
+                body.querySelector("#forumLista").innerHTML = renderForumItems(term);
             });
+
+        updateForumElapsedTime(body);
+        forumElapsedTimer = window.setInterval(() => updateForumElapsedTime(body), 60000);
+
+        body.querySelector("#forumLista").addEventListener("click", event => {
+            const button = event.target.closest('[data-end-demo-alert]');
+            if (!button) return;
+            const alerts = loadDemoEmergencyAlerts();
+            const alert = alerts.find(item => item.id === button.dataset.endDemoAlert && item.status !== 'encerrado');
+            if (!alert) return;
+            if (!window.confirm('Deseja encerrar este alerta?')) return;
+            alert.status = 'encerrado';
+            alert.endedAt = Date.now();
+            try {
+                saveDemoEmergencyAlerts(alerts);
+                body.querySelector('#forumLista').innerHTML = renderForumItems(body.querySelector('#communityPostSearch').value);
+            } catch (error) {
+                console.error('Não foi possível encerrar o alerta demonstrativo.', error);
+                window.alert('Não foi possível atualizar o alerta neste navegador. Tente novamente.');
+            }
+        });
     }
 
     function openCreatePost() {
