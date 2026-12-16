@@ -46,8 +46,6 @@
 .hero-copy { position: relative; z-index: 1; width: min(570px, 60%); color: var(--about-lilac); text-shadow: 3px 4px 4px rgba(0, 0, 0, 0.5); bottom: 20px; }
 .hero-copy h2 { margin: 0 0 16px; font: 700 clamp(28px, 3.4vw, 44px)/1.25 var(--about-serif); letter-spacing: -.04em; }
 .hero-copy p { max-width: 470px; margin: 0; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.65; font-weight: 500; }
-.dossier-link { position: absolute; right: 8%; bottom: 9%; min-width: 120px; padding: 10px 20px; border-radius: 24px; background: var(--about-rose); color: #fff; text-align: center; text-decoration: none; font-size: 14px; font-weight: 600; transition: transform .2s ease, background .2s ease; }
-.dossier-link:hover { transform: translateY(-2px); background: #7e304d; }
 
 .mission-section { padding: 8px 7vw 82px; background: #fff; }
 .section-intro { max-width: 760px; margin: 0 auto 58px; text-align: center; }
@@ -81,7 +79,7 @@
 .linkedin-link { flex: 0 0 36px; display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #3B0D38; color: #fff; text-decoration: none; transition: transform .2s ease, background .2s ease; font-size: 15px; }
 .linkedin-link:hover { transform: translateY(-2px); background: #70234e; }
 .linkedin-link.is-unavailable { opacity: .8; }
-.linkedin-link:focus-visible, .dossier-link:focus-visible { outline: 3px solid #3B0D38; outline-offset: 3px; }
+.linkedin-link:focus-visible { outline: 3px solid #3B0D38; outline-offset: 3px; }
 
 @media (hover: hover) and (pointer: fine) {
     .mission-card:hover { z-index: 2; transform: translateY(-7px) scale(1.035); border-color: #e9b9cb; box-shadow: 0 0 18px rgba(244, 170, 198, .5), 0 12px 30px rgba(150, 63, 93, .18); }
@@ -134,7 +132,6 @@
     .hero-copy { width: 100%; }
     .hero-copy h2 { max-width: 390px; font-size: clamp(27px, 8vw, 35px); }
     .hero-copy p { max-width: 350px; font-size: 14px; }
-    .dossier-link { right: 22px; bottom: 20px; min-width: 100px; }
     .section-intro h2, .ods-section > h2 { font-size: 30px; }
     .ods-grid { grid-template-columns: 1fr; max-width: 360px; }
     .ods-card { min-height: 0; }
