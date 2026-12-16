@@ -1,0 +1,80 @@
+/* Viewport and internal scrolling for the site's independent modal structures. */
+@media (max-width: 760px) {
+    .modalOverlay,
+    .modalOverlayOportunidades,
+    .modalProtecaoOverlay,
+    .modalEmergenciaOverlay,
+    .perfilPublicacoesOverlay {
+        box-sizing: border-box;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        padding: max(8px, env(safe-area-inset-top, 0px))
+            max(8px, env(safe-area-inset-right, 0px))
+            max(8px, env(safe-area-inset-bottom, 0px))
+            max(8px, env(safe-area-inset-left, 0px));
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .modalJanela,
+    .modalOportunidade,
+    .modalCanais,
+    .perfilPublicacoesModal,
+    .modalEmergencia {
+        box-sizing: border-box;
+        min-height: 0;
+        max-height: calc(100vh - 16px);
+        max-height: calc(100dvh - 16px);
+    }
+
+    .modalJanela,
+    .modalOportunidade,
+    .modalCanais,
+    .perfilPublicacoesModal {
+        flex: 0 1 auto;
+    }
+
+    .modalTopo,
+    .modalCanaisTopo,
+    .topoModalOportunidade,
+    .perfilPublicacoesCabecalho {
+        flex: 0 0 auto;
+    }
+
+    .modalCorpo,
+    .modalCanaisCorpo,
+    .corpoModalOportunidade,
+    .perfilPublicacoesLista {
+        min-height: 0;
+        flex: 1 1 auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .modalRodapeAcoes,
+    .modalEmergenciaAcoes {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        flex: 0 0 auto;
+        padding-block: 10px;
+        background: linear-gradient(to bottom, rgba(255, 252, 254, .88), #FFFCFE 35%);
+    }
+
+    .modalEmergenciaAcoes {
+        background: linear-gradient(to bottom, rgba(255, 252, 254, .88), #FFFCFE 35%);
+    }
+
+    .modalCorpo img,
+    .corpoModalOportunidade img,
+    .modalCanaisCorpo img,
+    .perfilPublicacoesLista img {
+        max-width: 100%;
+    }
+}
