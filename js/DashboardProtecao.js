@@ -31,7 +31,6 @@
                 <section class="modalCanais" role="dialog" aria-modal="true" aria-labelledby="tituloCanaisProtecao">
                     <header class="modalCanaisTopo">
                         <div>
-                            <span class="modalCanaisEyebrow">ELO D'ELAS · PROTEÇÃO</span>
                             <h2 id="tituloCanaisProtecao">Canais oficiais de apoio e proteção</h2>
                             <p>Informações para buscar atendimento, orientação e serviços públicos. A disponibilidade de serviços presenciais varia conforme o município.</p>
                         </div>
@@ -39,7 +38,7 @@
                     </header>
                     <div class="modalCanaisCorpo">
                         <section class="grupoCanais" aria-labelledby="tituloEmergenciaCanais">
-                            <div class="tituloGrupoCanais"><span class="iconeGrupoCanais"><i class="fa-solid fa-shield-halved"></i></span><div><h3 id="tituloEmergenciaCanais">Emergência e segurança</h3><p>Acione os serviços adequados à situação.</p></div></div>
+                            <div class="tituloGrupoCanais"><div><h3 id="tituloEmergenciaCanais">Emergência e segurança</h3><p>Acione os serviços adequados à situação.</p></div></div>
                             <div class="gradeCanais">
                                 <article class="cardCanal"><div class="iconeCanal"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="canalInfo"><h4>Polícia Militar</h4><strong class="numeroCanal">190</strong><p>Violência em andamento, crime ou risco imediato à segurança.</p><a class="acaoCanal" href="tel:190"><i class="fa-solid fa-phone"></i> Ligar</a></div></article>
                                 <article class="cardCanal"><div class="iconeCanal"><i class="fa-solid fa-building-shield"></i></div><div class="canalInfo"><h4>Polícia Civil</h4><strong class="numeroCanal">197</strong><p>Canal da Polícia Civil. Disponibilidade e finalidade podem variar conforme o estado.</p><a class="acaoCanal" href="tel:197"><i class="fa-solid fa-phone"></i> Ligar</a></div></article>
@@ -63,7 +62,7 @@
                         </section>
 
                         <section class="grupoCanais" aria-labelledby="tituloAssistenciaCanais">
-                            <div class="tituloGrupoCanais"><span class="iconeGrupoCanais"><i class="fa-solid fa-hands-holding-circle"></i></span><div><h3 id="tituloAssistenciaCanais">Assistência social e acolhimento</h3><p>Orientação e acesso à rede pública do seu município.</p></div></div>
+                            <div class="tituloGrupoCanais"><div><h3 id="tituloAssistenciaCanais">Assistência social e acolhimento</h3><p>Orientação e acesso à rede pública do seu município.</p></div></div>
                             <div class="gradeCanais gradeCanaisSocial">
                                 <article class="cardCanal"><div class="iconeCanal"><i class="fa-solid fa-house-user"></i></div><div class="canalInfo"><h4>CRAS</h4><p>Porta de entrada da Assistência Social. Oferece orientação e acesso a serviços, benefícios e programas sociais.</p><a class="acaoCanal" href="https://www.gov.br/mds/pt-br/privados/cadunico/consulta-cidadao/atendimento-mops" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-dot"></i> Localizar no MOPS</a><a class="linkCanalTexto" href="https://www.gov.br/mds/pt-br/acoes-e-programas/SUAS/unidades-de-atendimento/centro-de-referencia-de-assistencia-social-cras" target="_blank" rel="noopener noreferrer">Sobre o CRAS <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
                                 <article class="cardCanal"><div class="iconeCanal"><i class="fa-solid fa-people-roof"></i></div><div class="canalInfo"><h4>CREAS</h4><p>Atendimento especializado a pessoas e famílias que vivenciam violência ou violações de direitos.</p><a class="acaoCanal" href="https://www.gov.br/pt-br/servicos/acessar-creas-centro-de-referencia-especializado-em-assistencia-social" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Saiba mais</a></div></article>
@@ -72,7 +71,7 @@
                         </section>
 
                         <section class="grupoCanais" aria-labelledby="tituloOutrosCanais">
-                            <div class="tituloGrupoCanais"><span class="iconeGrupoCanais"><i class="fa-solid fa-scale-balanced"></i></span><div><h3 id="tituloOutrosCanais">Outros canais públicos</h3><p>Orientação sobre direitos e acesso a informações oficiais.</p></div></div>
+                            <div class="tituloGrupoCanais"><div><h3 id="tituloOutrosCanais">Outros canais públicos</h3><p>Orientação sobre direitos e acesso a informações oficiais.</p></div></div>
                             <div class="gradeCanais gradeCanaisSocial">
                                 <article class="cardCanal"><div class="iconeCanal"><i class="fa-solid fa-phone-volume"></i></div><div class="canalInfo"><h4>Disque Direitos Humanos</h4><strong class="numeroCanal">100</strong><p>Recebe denúncias de violações de direitos humanos e encaminha aos órgãos competentes. Atendimento gratuito, 24 horas.</p><a class="acaoCanal" href="tel:100"><i class="fa-solid fa-phone"></i> Ligar</a><a class="linkCanalTexto" href="https://www.gov.br/pt-br/servicos/denunciar-violacao-de-direitos-humanos" target="_blank" rel="noopener noreferrer">Acessar serviço oficial <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
                                 <article class="cardCanal"><div class="iconeCanal"><i class="fa-solid fa-book-open"></i></div><div class="canalInfo"><h4>Lei Maria da Penha</h4><p>Consulte o texto da lei e informações sobre os direitos e mecanismos de proteção.</p><a class="acaoCanal" href="https://www.gov.br/mdh/pt-br/navegue-por-temas/politicas-para-mulheres/arquivo/sobre/a-secretaria/legislacao-1/lei-maria-da-penha/lei-maria-da-penha" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Acessar lei</a></div></article>

@@ -50,11 +50,11 @@ for (const url of [
     const categoryById = Object.fromEntries(categories.map(category => [category.id, category]));
     const state = {
         searchResults: [], searchCenter: null, places: [], placesPromise: null, placesLoaded: false, searchRadiusUsed: null,
-        selected: null, origin: null, selectedFilters: new Set(), cache: new Map(), searchCache: new Map(),
+        selected: null, origin: null, manualOrigin: null, gpsLocation: null, selectedFilters: new Set(), cache: new Map(), searchCache: new Map(),
         lastGeocodeAt: 0, searchRequestNo: 0, lastRouteAt: 0, routeQueue: Promise.resolve(), routeToken: 0, requestNo: 0, route: null, routeMode: "car",
         simulationFrame: 0, simulationStart: 0, simulationElapsed: 0, simulationDuration: 45000, simulationSpeed: 0.5,
         gpsWatch: null, gpsMarker: null, gpsStarted: false, lastRerouteAt: 0, view3d: false,
-        choosingOriginOnMap: false, destinationMarker: null, popup: null
+        choosingOriginOnMap: false, destinationMarker: null, popup: null, openAccordion: "servicos"
     };
 
     const map = new maplibregl.Map({
@@ -142,9 +142,11 @@ for (const url of [
         map.on("click", event => {
             if (!state.choosingOriginOnMap || map.queryRenderedFeatures(event.point, { layers: ["locais-pins", "locais-cluster"] }).length) return;
             state.origin = { lat: event.lngLat.lat, lon: event.lngLat.lng, label: "ponto escolhido no mapa", isUser: true };
-            state.searchCenter = state.origin; state.placesLoaded = false;
+            state.manualOrigin = state.origin;
+            state.searchCenter = state.manualOrigin; state.placesLoaded = false; state.places = [];
             showUserMarker(state.origin);
             state.choosingOriginOnMap = false; el("definirOrigemMapa").classList.remove("ativo");
+            renderPlaces();
             startPlaceSearch(state.origin);
         });
         map.on("dragend", () => { el("buscarAreaMapa").hidden = false; });
@@ -158,6 +160,14 @@ for (const url of [
 
     function placeFromFeature(feature) {
         return state.places.find(place => place.id === String(feature.properties.id)) || null;
+    }
+
+    function searchReference() {
+        if (state.manualOrigin) return state.manualOrigin;
+        if (state.gpsLocation) return state.gpsLocation;
+        if (state.searchCenter) return state.searchCenter;
+        const center = map.getCenter();
+        return { lat: center.lat, lon: center.lng, label: "área visível do mapa" };
     }
 
     function haversine(a, b) {
@@ -191,12 +201,28 @@ for (const url of [
         }
     }
 
+    function setAccordionOpen(id, toggle = true) {
+        const nextOpen = toggle && state.openAccordion === id ? null : id;
+        state.openAccordion = nextOpen;
+        document.querySelectorAll("[data-acordeao]").forEach(section => {
+            const sectionId = section.dataset.acordeao;
+            const expanded = sectionId === nextOpen;
+            const button = section.querySelector("[data-acordeao-toggle]");
+            const content = section.querySelector(".conteudoAcordeao");
+            section.classList.toggle("aberto", expanded);
+            button.setAttribute("aria-expanded", String(expanded));
+            content.hidden = !expanded;
+        });
+    }
+
     function renderPlaces() {
         const filtered = state.places.filter(place => state.selectedFilters.has(place.category));
         const geojson = emptyCollection();
         geojson.features = filtered.map(placeFeature);
         if (map.getSource("locais")) map.getSource("locais").setData(geojson);
         el("contagemLocais").textContent = String(filtered.length);
+        el("contagemFiltrosAtivos").textContent = `${state.selectedFilters.size} ${state.selectedFilters.size === 1 ? "filtro" : "filtros"}`;
+        el("contagemSelecionado").textContent = state.selected ? "1 local" : "0 locais";
         if (state.placesLoaded) {
             const summary = state.selectedFilters.size
                 ? `${filtered.length} local(is) visível(is) para as categorias selecionadas; ${state.places.length} encontrado(s) na área.`
@@ -218,8 +244,14 @@ for (const url of [
             card.style.setProperty("--cor-item", categoryById[place.category]?.color || "#903963");
             const name = document.createElement("strong"); name.textContent = place.name;
             const type = document.createElement("span"); type.textContent = place.categoryLabel;
+            const address = place.address ? document.createElement("small") : null;
+            if (address) { address.className = "itemLocalEndereco"; address.textContent = place.address; }
+            const optionalInfo = [place.phone && `Telefone: ${place.phone}`, place.hours && `Horário: ${place.hours}`].filter(Boolean);
             const distance = document.createElement("small"); distance.textContent = place.distance ? `${distanceText(place.distance)} em linha reta` : "Distância aproximada indisponível";
-            card.append(name, type, distance); card.addEventListener("click", () => selectPlace(place)); list.append(card);
+            card.append(name, type);
+            if (address) card.append(address);
+            optionalInfo.forEach(value => { const detail = document.createElement("small"); detail.className = "itemLocalDetalhe"; detail.textContent = value; card.append(detail); });
+            card.append(distance); card.addEventListener("click", () => selectPlace(place)); list.append(card);
         }
     }
 
@@ -344,11 +376,7 @@ for (const url of [
     function ensurePlacesForCurrentArea() {
         if (!state.selectedFilters.size || state.placesLoaded) return Promise.resolve();
         if (state.placesPromise) return state.placesPromise;
-        const center = state.searchCenter || (() => {
-            const mapCenter = map.getCenter();
-            return { lat: mapCenter.lat, lon: mapCenter.lng, label: "área visível do mapa" };
-        })();
-        return startPlaceSearch(center);
+        return startPlaceSearch(searchReference());
     }
 
     function showUserMarker(point) {
@@ -377,8 +405,10 @@ for (const url of [
         const route = document.createElement("button"); route.type = "button"; route.className = "acaoPrimariaMapa"; route.innerHTML = '<i class="fa-solid fa-route"></i> Traçar rota';
         route.addEventListener("click", () => state.origin ? calculateRoute(place, mode.value) : requestRouteFromCurrentLocation(place, mode.value));
         const google = document.createElement("a"); google.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${place.lat},${place.lon}`)}`; google.target = "_blank"; google.rel = "noopener noreferrer"; google.textContent = "Google Maps";
-        row.append(mode, route, google); detail.append(row);
+        row.append(mode, route, google); el("acoesRota").replaceChildren(row);
+        el("statusRotaAcordeao").textContent = "Destino selecionado";
         renderPlaces();
+        setAccordionOpen("selecionado", false);
         map.flyTo({ center: [place.lon, place.lat], zoom: Math.max(map.getZoom(), 15), pitch: state.view3d ? 58 : 0, duration: 850 });
         state.popup?.remove();
         state.popup = null;
@@ -444,6 +474,8 @@ for (const url of [
             el("resumoDuracao").textContent = formatDuration(route.duration);
             el("resumoProgresso").textContent = `${from.label || "Origem"} → ${place.name} · rota pelas ruas`;
             el("iniciarSimulacao").hidden = false; el("pausarSimulacao").hidden = true; el("reiniciarSimulacao").hidden = true;
+            el("statusRotaAcordeao").textContent = "Rota pronta";
+            setAccordionOpen("rota", false);
             setStatus("Rota pronta. Você pode simular o percurso ou iniciar a navegação por GPS.", "sucesso");
         } catch (error) {
             console.error("Falha ao calcular a rota:", error);
@@ -636,6 +668,10 @@ for (const url of [
 
     function bindEvents() {
         renderFilters();
+        document.querySelectorAll("[data-acordeao-toggle]").forEach(button => {
+            button.addEventListener("click", () => setAccordionOpen(button.dataset.acordeaoToggle));
+        });
+        setAccordionOpen("servicos", false);
         el("buscaLocal").addEventListener("input", () => {
             state.searchRequestNo += 1;
             el("resultadosBuscaLugar").hidden = true;
@@ -653,7 +689,12 @@ for (const url of [
             setStatus("Aguardando permissão de localização…");
             navigator.geolocation.getCurrentPosition(position => {
                 const point = { lat: position.coords.latitude, lon: position.coords.longitude, label: "sua localização", isUser: true };
-                state.origin = point; state.searchCenter = point; state.placesLoaded = false; startPlaceSearch(point);
+                state.gpsLocation = point;
+                if (!state.manualOrigin) state.origin = point;
+                const reference = searchReference();
+                state.searchCenter = reference; state.placesLoaded = false; state.places = [];
+                if (!state.manualOrigin) showUserMarker(point);
+                renderPlaces(); startPlaceSearch(reference);
             }, error => setStatus(error.code === 1 ? "Permissão negada. Você pode pesquisar um lugar." : "Não foi possível obter sua localização. Tente novamente.", "erro"), { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
         });
         el("definirOrigemMapa").addEventListener("click", event => {

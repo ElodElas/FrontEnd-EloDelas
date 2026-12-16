@@ -84,12 +84,10 @@ body.modalProtecaoAberto .conteudoProtecao { overflow: hidden; }
     align-items: center;
     gap: 10px;
     margin-bottom: 12px;
-    padding-bottom: 11px;
-    border-bottom: 1px solid #EBDDE7;
+    padding-bottom: 0;
 }
 
-.iconeGrupoCanais { display: grid; flex: 0 0 28px; place-items: center; width: 28px; height: 28px; color: #903963; font-size: 17px; }
-.tituloGrupoCanais h3 { color: #3B0B3B; font-size: 16px; font-weight: 700; }
+.tituloGrupoCanais h3 { color: #3B0B3B; font-size: 18px; font-weight: 700; }
 .tituloGrupoCanais p { margin-top: 2px; color: #76536B; font-size: 12px; }
 
 .gradeCanais { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
@@ -104,7 +102,7 @@ body.modalProtecaoAberto .conteudoProtecao { overflow: hidden; }
     border: 1px solid #EEDCE8;
     border-left: 3px solid #DFA9D1;
     border-radius: 10px;
-    background: #fff;
+    background: #F8E8F1;
 }
 
 .iconeCanal {
@@ -151,7 +149,7 @@ body.modalProtecaoAberto .conteudoProtecao { overflow: hidden; }
     border: 1px solid #E7C9DB;
     border-top: 4px solid #903963;
     border-radius: 12px;
-    background: #F8E8F1;
+    background: #F4ECFA;
 }
 
 .canalMulherSelo { display: flex; align-items: center; gap: 7px; margin-bottom: 11px; color: #903963; font-size: 10px; font-weight: 700; letter-spacing: .8px; }
@@ -188,5 +186,5 @@ body.modalProtecaoAberto .conteudoProtecao { overflow: hidden; }
     .canalMulherConteudo { grid-template-columns: 1fr; gap: 13px; }
     .contatos180 { grid-template-columns: 1fr; }
     .contatos180 .acaoCanalClara { grid-column: auto; }
-    .tituloGrupoCanais h3 { font-size: 15px; }
+    .tituloGrupoCanais h3 { font-size: 16px; }
 }

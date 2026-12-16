@@ -1,8 +1,7 @@
-.mapaProtecao { order: 1; display: flex; flex: 1 0 auto; min-height: 0; flex-direction: column; gap: 12px; padding: 16px; overflow: visible; background: #FDF5FB; }
-.bannerProtecao { order: 2; }
+.mapaProtecao { order: 2; display: flex; flex: 1 0 auto; min-height: 0; flex-direction: column; gap: 12px; padding: 16px; overflow: visible; border-radius: 20px; background: #E8D8F1; }
+.bannerProtecao { order: 1; }
 .topoMapaElas { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .topoMapaElas h2 { margin: 3px 0 0; color: #3B0B3B; font-size: 20px; font-weight: 700; }
-.seloMapa { color: #903963; font-size: 10px; font-weight: 700; letter-spacing: 1.1px; }
 .alternadorVisualizacao { display: inline-flex; padding: 4px; border: 1px solid #E7D2E0; border-radius: 22px; background: #fff; }
 .alternadorVisualizacao button { min-width: 48px; padding: 8px 12px; border: 0; border-radius: 18px; background: transparent; color: #744C6A; font: 600 12px 'Roboto', sans-serif; cursor: pointer; }
 .alternadorVisualizacao button.ativo { background: #903963; color: #fff; box-shadow: 0 2px 7px #9039633b; }
@@ -75,8 +74,6 @@
 .mapboxgl-popup-content, .maplibregl-popup-content { padding: 12px; border-radius: 11px; color: #3B0B3B; font-family: 'Roboto', sans-serif; box-shadow: 0 4px 16px #30152b30; }
 .popupMapaElas strong { font-size: 12px; }.popupMapaElas p { color: #76536B; font-size: 10px; }.popupMapaElas button { padding: 7px 10px; border: 0; border-radius: 8px; background: #903963; color: white; font: 600 10px 'Roboto',sans-serif; cursor: pointer; }
 .notaConfiabilidadeMapa { margin: 0; color: #765F72; font-size: 10px; line-height: 1.5; }
-.fontesOficiaisMapa { display: flex; flex-wrap: wrap; gap: 10px; font-size: 10px; }.fontesOficiaisMapa a { color: #903963; text-decoration: underline; }
-.telefonesEmergencia { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; }.telefonesEmergencia a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #E8D6E2; border-radius: 9px; background: white; color: #613E58; font-size: 9px; text-decoration: none; }.telefonesEmergencia strong { color: #903963; font-size: 14px; }
 @media (max-width: 900px) { .mapaExperiencia { grid-template-columns: minmax(245px, 290px) minmax(0, 1fr); height: min(76vh, 760px); } .painelMapaLateral { padding: 11px; } }
 @media (max-width: 700px) { .mapaProtecao { gap: 9px; padding: 12px; }.topoMapaElas h2 { font-size: 17px; }.mapaExperiencia { display: flex; height: auto; min-height: 0; flex-direction: column-reverse; overflow: visible; border: 0; background: transparent; box-shadow: none; }.areaMapaElas { flex: 0 0 57vh; min-height: 390px; overflow: hidden; border: 1px solid #E4CFDC; border-radius: 15px; }.mapa { border-radius: 15px; }.painelMapaLateral { max-height: 480px; border: 1px solid #EBDDE7; border-radius: 14px; }.listaFiltrosMapa { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 130px; }.listaLocais { min-height: 130px; max-height: 220px; }.detalheDestino { max-height: none; }.painelPercurso { right: 7px; bottom: 8px; left: 7px; align-items: flex-start; flex-direction: column; }.controlesPercurso { justify-content: flex-start; }.acoesFlutuantesMapa { top: 68px; } }
 @media (max-width: 420px) { .topoMapaElas { align-items: flex-start; flex-direction: column; }.alternadorVisualizacao { align-self: flex-end; margin-top: -5px; }.areaMapaElas { min-height: 350px; }.painelPercurso { max-height: 48%; overflow: auto; }.controlesPercurso button { padding: 7px; font-size: 9px; } }
@@ -85,9 +82,8 @@
 .mapaProtecao { gap: 16px; padding: 18px; }
 .topoMapaElas { gap: 20px; }
 .topoMapaElas h2 { font-size: 22px; }
-.seloMapa { font-size: 12px; }
 .mapaExperiencia { grid-template-columns: clamp(330px, 29vw, 420px) minmax(0, 1fr); min-height: 700px; height: min(82vh, 920px); }
-.painelMapaLateral { gap: 12px; padding: 18px; overflow: hidden; }
+.painelMapaLateral { gap: 12px; padding: 22px; overflow: hidden; }
 .painelMapaLateral .buscaMapa { gap: 8px; }
 .painelMapaLateral > .buscaMapa,
 .painelMapaLateral > .botaoMinhaLocalizacao,
@@ -133,7 +129,24 @@
 .acoesDestino { gap: 8px; margin-top: 11px; }
 .acoesDestino button, .acoesDestino a { min-height: 40px; padding: 9px 11px; font-size: 12px; }
 .notaConfiabilidadeMapa { font-size: 12px; line-height: 1.55; }
-.fontesOficiaisMapa { gap: 8px 14px; font-size: 12px; }
+
+/* Give the results panel the remaining sidebar height and keep scrolling inside the list. */
+.painelMapaLateral .listaLocais {
+    min-height: 220px;
+    max-height: none;
+    flex: 1 1 240px;
+}
+.painelMapaLateral .listaEstabelecimentos {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.painelMapaLateral .itemLocal { min-height: 76px; }
+.painelMapaLateral .itemLocal strong { overflow-wrap: anywhere; }
+.painelMapaLateral .itemLocal .itemLocalEndereco { color: #674F63; overflow-wrap: anywhere; }
+.painelMapaLateral .itemLocal .itemLocalDetalhe { color: #674F63; overflow-wrap: anywhere; }
 
 @media (max-width: 1050px) and (min-width: 851px) {
     .mapaExperiencia { grid-template-columns: minmax(315px, 36%) minmax(0, 1fr); }
@@ -147,7 +160,7 @@
     .mapaProtecao { gap: 12px; padding: 14px; }
     .mapaExperiencia { display: flex; height: auto; min-height: 0; flex-direction: column-reverse; overflow: visible; }
     .areaMapaElas { flex: 0 0 57vh; min-height: 390px; }
-    .painelMapaLateral { max-height: none; gap: 14px; padding: 15px; overflow: visible; }
+    .painelMapaLateral { max-height: none; gap: 14px; padding: 18px; overflow: visible; }
     .painelMapaLateral > .buscaMapa,
     .painelMapaLateral > .botaoMinhaLocalizacao,
     .painelMapaLateral > .botaoOrigemManual,
@@ -155,8 +168,8 @@
     .painelMapaLateral > .filtrosElas,
     .painelMapaLateral > .buscaMapaStatus { flex: 0 0 auto; }
     .listaFiltrosMapa { height: min(34vh, 250px); min-height: 170px; }
-    .listaLocais { min-height: 150px; max-height: 280px; }
-    .listaEstabelecimentos { min-height: 90px; }
+    .painelMapaLateral .listaLocais { min-height: 190px; max-height: min(42vh, 360px); flex: 0 1 auto; }
+    .painelMapaLateral .listaEstabelecimentos { min-height: 125px; flex: 1 1 auto; }
     .detalheDestino { max-height: 300px; }
 }
 @media (max-width: 420px) {
@@ -164,4 +177,63 @@
     .topoMapaElas h2 { font-size: 19px; }
     .filtroElas { font-size: 11px; }
     .painelMapaLateral { padding: 12px; }
+}
+
+/* O layout antigo posicionava .listaLocais sobre o mapa em celulares.
+   No painel atual, a lista precisa permanecer no fluxo para não cobrir avisos e telefones. */
+@media (max-width: 700px) {
+    .painelMapaLateral .listaLocais {
+        position: static;
+        inset: auto;
+        z-index: auto;
+        width: 100%;
+        min-height: 190px;
+        max-height: min(42vh, 360px);
+        flex: 0 1 auto;
+    }
+}
+
+@media (min-width: 701px) {
+    .painelMapaLateral { gap: 8px; padding: 18px; }
+    .painelMapaLateral .listaFiltrosMapa { height: clamp(130px, 18vh, 175px); min-height: 130px; max-height: 175px; }
+    .painelMapaLateral .listaLocais { min-height: 185px; flex: 1 1 230px; }
+}
+@media (max-height: 760px) and (min-width: 701px) {
+    .painelMapaLateral { gap: 7px; padding: 14px; }
+    .painelMapaLateral .listaFiltrosMapa { height: clamp(105px, 15vh, 125px); min-height: 105px; max-height: 125px; }
+    .painelMapaLateral .listaLocais { min-height: 155px; flex-basis: 170px; }
+}
+
+/* Compact single-open accordion keeps search controls visible while giving one section room to read. */
+.secaoAcordeao { display: flex; min-width: 0; min-height: 0; flex: 0 0 auto; flex-direction: column; border-top: 1px solid #EBDDE7; }
+.secaoAcordeao.aberto { min-height: 120px; flex: 1 1 auto; }
+.painelMapaLateral .listaLocais.secaoAcordeao:not(.aberto) { position: static; width: auto; min-height: 0; max-height: none; flex: 0 0 auto; border: 0; border-top: 1px solid #EBDDE7; border-radius: 0; background: transparent; }
+.painelMapaLateral .listaLocais.secaoAcordeao.aberto { min-height: 0; max-height: none; flex: 1 1 auto; }
+.cabecalhoAcordeao { display: grid; width: 100%; min-height: 46px; grid-template-columns: minmax(0, 1fr) auto 18px; align-items: center; gap: 10px; padding: 7px 4px; border: 0; background: transparent; color: #3B0B3B; text-align: left; font: 600 14px 'Roboto', sans-serif; cursor: pointer; }
+.cabecalhoAcordeao:hover, .secaoAcordeao.aberto > .cabecalhoAcordeao { color: #903963; }
+.cabecalhoAcordeao > i { justify-self: end; color: #903963; font-size: 12px; transition: transform .18s ease; }
+.cabecalhoAcordeao[aria-expanded="true"] > i { transform: rotate(90deg); }
+.indicadorAcordeao { padding: 4px 9px; border-radius: 14px; background: #F2CBE4; color: #673553; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.conteudoAcordeao[hidden] { display: none !important; }
+.secaoAcordeao.aberto > .conteudoAcordeao { display: flex; min-width: 0; min-height: 0; flex: 1 1 auto; flex-direction: column; gap: 8px; overflow: hidden; padding: 0 0 8px; }
+.secaoAcordeao .tituloSecaoMapa { min-height: 28px; flex: 0 0 auto; }
+.secaoAcordeao .tituloSecaoMapa > span { color: #674F63; font-size: 12px; font-weight: 600; }
+.secaoAcordeao .listaFiltrosMapa { min-height: 0; flex: 1 1 auto; }
+.listaLocais.secaoAcordeao.aberto > .conteudoAcordeao { min-height: 0; flex: 1 1 auto; overflow: hidden; }
+.listaLocais.secaoAcordeao.aberto .listaEstabelecimentos { min-height: 0; flex: 1 1 auto; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.secaoAcordeao .detalheDestino { min-height: 0; max-height: none; flex: 1 1 auto; overflow: auto; padding: 12px; }
+.secaoAcordeao #acoesRota { display: grid; flex: 0 0 auto; gap: 8px; }
+.secaoAcordeaoRota .painelPercurso { position: static; inset: auto; flex: 0 0 auto; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 4px; }
+.secaoAcordeaoRota .resumoPercurso { grid-template-columns: auto auto; align-items: baseline; justify-content: start; gap: 4px 12px; }
+.secaoAcordeaoRota .resumoPercurso small { grid-column: 1 / -1; }
+.secaoAcordeaoRota .controlesPercurso { justify-content: flex-start; }
+.secaoAcordeaoRota .acoesDestino { margin-top: 0; }
+@media (max-width: 700px) {
+    .secaoAcordeao.aberto { min-height: 0; flex: 0 0 auto; }
+    .secaoAcordeao.aberto > .conteudoAcordeao { max-height: 42vh; }
+    .painelMapaLateral .listaLocais.secaoAcordeao.aberto { min-height: 0; max-height: 42vh; flex: 0 1 auto; }
+    .secaoAcordeao .listaFiltrosMapa { min-height: 150px; max-height: 34vh; }
+    .secaoAcordeao .listaEstabelecimentos { min-height: 130px; }
+    .secaoAcordeao .detalheDestino { max-height: 38vh; }
+    .secaoAcordeaoRota.aberto > .conteudoAcordeao { overflow-y: auto; }
 }
