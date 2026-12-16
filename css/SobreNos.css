@@ -34,16 +34,16 @@
     min-height: clamp(390px, 44vw, 560px);
     margin: 0 auto;
     display: flex;
-    align-items: flex-start;
+    align-items: flex-end;
     padding: clamp(30px, 4vw, 52px);
     overflow: hidden;
     border-radius: clamp(28px, 5vw, 62px);
-    background-image: linear-gradient(90deg, rgba(252,231,236,.5), rgba(252,231,236,.08) 68%), url('../img/SobreNos/SobreNosHeroSection.jpeg');
+    background-image: linear-gradient(90deg, rgba(59, 5, 80, 0.384), rgba(189, 78, 165, 0.486) 75%), url('../img/SobreNos/SobreNosHeroSection.jpeg');
     background-position: center;
     background-size: cover;
 }
 
-.hero-copy { position: relative; z-index: 1; width: min(570px, 60%); }
+.hero-copy { position: relative; z-index: 1; width: min(570px, 60%); color: var(--about-lilac); text-shadow: 3px 4px 4px rgba(0, 0, 0, 0.5); bottom: 20px; }
 .hero-copy h2 { margin: 0 0 16px; font: 700 clamp(28px, 3.4vw, 44px)/1.25 var(--about-serif); letter-spacing: -.04em; }
 .hero-copy p { max-width: 470px; margin: 0; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.65; font-weight: 500; }
 .dossier-link { position: absolute; right: 8%; bottom: 9%; min-width: 120px; padding: 10px 20px; border-radius: 24px; background: var(--about-rose); color: #fff; text-align: center; text-decoration: none; font-size: 14px; font-weight: 600; transition: transform .2s ease, background .2s ease; }
@@ -71,10 +71,9 @@
 .team-section { position: relative; isolation: isolate; padding: 0 7vw 72px; background: var(--about-rose); color: #F7D6E8; }
 .team-wave { position: absolute; z-index: 1; left: 0; top: -1px; width: 100%; height: 110px; overflow: visible; transform: translateY(-99%); pointer-events: none; }
 .team-section > h2 { margin: -1px auto 64px; padding-top: 4px; text-align: center; font-size: clamp(32px, 4vw, 46px); line-height: 1.28; }
-.team-grid { width: min(1080px, 100%); margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); justify-content: center; gap: 54px 5.5%; }
-.person-card { grid-column: span 2; width: 100%; max-width: 270px; justify-self: center; padding: 15px; border: 1px solid rgba(255,255,255,.6); border-radius: 18px; background: rgba(255,255,255,.12); box-shadow: 0 10px 22px rgba(44, 11, 35, .12); transition: transform .28s ease, box-shadow .28s ease, background-color .28s ease; }
-.person-card:nth-child(4) { grid-column: 2 / span 2; }
-.person-card:nth-child(5) { grid-column: 4 / span 2; }
+.team-grid { width: min(920px, 100%); margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); justify-content: center; gap: 54px; }
+.person-card { grid-column: span 3; width: 100%; max-width: 270px; justify-self: center; padding: 15px; border: 1px solid rgba(255,255,255,.6); border-radius: 18px; background: rgba(255,255,255,.12); box-shadow: 0 10px 22px rgba(44, 11, 35, .12); transition: transform .28s ease, box-shadow .28s ease, background-color .28s ease; }
+
 .person-card > img { display: block; width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover; border-radius: 9px; background: #f7e8ef; }
 .person-info { display: flex; min-height: 56px; align-items: center; justify-content: space-between; gap: 8px; margin-top: 11px; padding: 8px 10px; border-radius: 10px; background: #F4D1E5; color: var(--about-rose); }
 .person-info h3 { margin: 0; font-size: 16px; line-height: 1.25; font-weight: 500; transition: font-size .28s ease; }
@@ -109,9 +108,9 @@
 @media (max-width: 760px) {
     .about-hero { padding: 30px 20px 42px; }
     .about-hero > h1 { margin-bottom: 24px; }
-    .hero-photo { min-height: 490px; align-items: flex-start; padding: 28px; background-position: 55% center; }
-    .hero-photo::before { position: absolute; content: ''; inset: 0; background: linear-gradient(90deg, rgba(252,231,236,.9), rgba(252,231,236,.54) 62%, rgba(252,231,236,.12)); }
-    .hero-copy { width: min(420px, 90%); }
+    .hero-photo { min-height: 490px; align-items: center; padding: 28px; background-position: 55% center; }
+    .hero-photo::before { position: absolute; content: ''; inset: 0; }
+    .hero-copy { width: min(420px, 90%); top: 20px }
     .mission-section { padding: 4px 24px 72px; }
     .section-intro { margin-bottom: 48px; }
     .mission-grid { grid-template-columns: 1fr; gap: 34px; max-width: 500px; }
@@ -122,10 +121,10 @@
     .ods-card { min-height: 350px; padding: 20px 16px; }
     .team-section { padding: 0 24px 60px; }
     .team-section > h2 { margin-bottom: 44px; }
-    .team-grid { max-width: 560px; gap: 28px 5%; }
-    .person-card { grid-column: span 3; max-width: 250px; }
-    .person-card:nth-child(4) { grid-column: 2 / span 2; }
-    .person-card:nth-child(5) { grid-column: 4 / span 2; }
+    .team-grid { max-width: 560px; gap: 28px 5%; display: flex; flex-direction: column; align-items: center; }
+    .person-card { grid-column: span 4; max-width: 250px; }
+    /* .person-card:nth-child(4) { grid-column: 2 / span 2; }
+    .person-card:nth-child(5) { grid-column: 4 / span 2; } */
 }
 
 @media (max-width: 520px) {
@@ -141,8 +140,8 @@
     .ods-card { min-height: 0; }
     .ods-card h3 { margin-top: 0; }
     .team-grid { max-width: 390px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
-    .person-card, .person-card:nth-child(4), .person-card:nth-child(5) { grid-column: auto; max-width: none; padding: 8px; }
-    .person-card:last-child { grid-column: 1 / -1; width: min(58%, 205px); }
+    /* .person-card, .person-card:nth-child(4), .person-card:nth-child(5) { grid-column: auto; max-width: none; padding: 8px; }
+    .person-card:last-child { grid-column: 1 / -1; width: min(58%, 205px); } */
     .person-info { padding: 7px; }
     .person-info h3 { font-size: 13px; }
     .person-info p { font-size: 11px; }
