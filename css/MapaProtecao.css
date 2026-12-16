@@ -207,7 +207,7 @@
 /* Compact single-open accordion keeps search controls visible while giving one section room to read. */
 .secaoAcordeao { display: flex; min-width: 0; min-height: 0; flex: 0 0 auto; flex-direction: column; border-top: 1px solid #EBDDE7; }
 .secaoAcordeao.aberto { min-height: 120px; flex: 1 1 auto; }
-.painelMapaLateral .listaLocais.secaoAcordeao:not(.aberto) { position: static; width: auto; min-height: 0; max-height: none; flex: 0 0 auto; border: 0; border-top: 1px solid #EBDDE7; border-radius: 0; background: transparent; }
+.painelMapaLateral .listaLocais.secaoAcordeao { position: static; inset: auto; z-index: auto; width: auto; min-height: 0; max-height: none; flex: 0 0 auto; border: 0; border-top: 1px solid #EBDDE7; border-radius: 0; background: transparent; box-shadow: none; }
 .painelMapaLateral .listaLocais.secaoAcordeao.aberto { min-height: 0; max-height: none; flex: 1 1 auto; }
 .cabecalhoAcordeao { display: grid; width: 100%; min-height: 46px; grid-template-columns: minmax(0, 1fr) auto 18px; align-items: center; gap: 10px; padding: 7px 4px; border: 0; background: transparent; color: #3B0B3B; text-align: left; font: 600 14px 'Roboto', sans-serif; cursor: pointer; }
 .cabecalhoAcordeao:hover, .secaoAcordeao.aberto > .cabecalhoAcordeao { color: #903963; }

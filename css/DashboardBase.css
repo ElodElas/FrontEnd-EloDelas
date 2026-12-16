@@ -139,6 +139,17 @@ button {
     color: white;
     font-size: 12px;
     flex-shrink: 0;
+    overflow: hidden;
+}
+
+.avatar > img,
+.avatarComunidade > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    border-radius: inherit;
+    object-fit: cover;
 }
 
 .dadosUsuario,
